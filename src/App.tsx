@@ -1,59 +1,23 @@
-import {
-  ArrowUp,
-  ArrowUpRight,
-  Award,
-  BarChart3,
-  Bot,
-  BrainCircuit,
-  Check,
-  ChevronRight,
-  Cloud,
-  Code2,
-  Copy,
-  Database,
-  Github,
-  GraduationCap,
-  Layers,
-  Linkedin,
-  Mail,
-  MapPin,
-  Send,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import ExperienceSection from './ExperienceSection';
 import ProjectsSection from './ProjectsSection';
-import { CountUp, PulseDot, Reveal, SectionHeader, Typewriter } from './components/ui';
+import { CountUp, PulseDot, Reveal, SectionHeading } from './components/ui';
 
-// Import images
-import dataScience365Logo from './images/365DataScience.png';
 import awsLogo from './images/AWS.png';
-import googleLogo from './images/Google.png';
-import ibmLogo from './images/IBM.png';
-import talendLogo from './images/Talend.png';
 import profile from './images/profile.png';
 
 const EMAIL = 'mohamedafkir078@gmail.com';
 const GITHUB = 'https://github.com/afkirmohamed11';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamed-afkir-1bbb9729a';
-
-const ROLES = ['Data Engineer', 'Analytics Engineer', 'Data & AI Engineer'] as const;
+const AWS_BADGE = 'https://www.credly.com/badges/de5100d5-958e-49ca-982a-9d4f4ac4c24a/public_url';
 
 const navItems = [
-  { href: '#about', text: 'About' },
-  { href: '#experience', text: 'Experience' },
-  { href: '#projects', text: 'Projects' },
-  { href: '#skills', text: 'Skills' },
-  { href: '#education', text: 'Education' },
-  { href: '#certifications', text: 'Certifications' },
-  { href: '#contact', text: 'Contact' },
-];
-
-const marqueeStack = [
-  'Python', 'SQL', 'dbt', 'BigQuery', 'PostgreSQL', 'Airflow', 'Kestra', 'Kafka', 'Spark',
-  'LightGBM', 'LangGraph', 'Gemini', 'FastAPI', 'Docker', 'Terraform', 'GitHub Actions',
-  'AWS', 'GCP', 'Azure', 'Looker Studio', 'Power BI', 'Snowflake',
+  { id: 'experience', text: 'Experience' },
+  { id: 'projects', text: 'Projects' },
+  { id: 'skills', text: 'Skills' },
+  { id: 'about', text: 'About' },
+  { id: 'contact', text: 'Contact' },
 ];
 
 const impactStats = [
@@ -63,665 +27,479 @@ const impactStats = [
   { end: 4, label: 'ML models trained daily', context: 'LightGBM price estimators' },
 ];
 
-const skillColors = {
-  cyan: { icon: 'text-cyan-400', chip: 'bg-cyan-950/40 border-cyan-500/25 text-cyan-300' },
-  pink: { icon: 'text-pink-400', chip: 'bg-pink-950/40 border-pink-500/25 text-pink-300' },
-  amber: { icon: 'text-amber-400', chip: 'bg-amber-950/40 border-amber-500/25 text-amber-300' },
-  sky: { icon: 'text-sky-400', chip: 'bg-sky-950/40 border-sky-500/25 text-sky-300' },
-  blue: { icon: 'text-blue-400', chip: 'bg-blue-950/40 border-blue-500/25 text-blue-300' },
-  emerald: { icon: 'text-emerald-400', chip: 'bg-emerald-950/40 border-emerald-500/25 text-emerald-300' },
-  purple: { icon: 'text-purple-400', chip: 'bg-purple-950/40 border-purple-500/25 text-purple-300' },
-  indigo: { icon: 'text-indigo-400', chip: 'bg-indigo-950/40 border-indigo-500/25 text-indigo-300' },
-};
-
-const skillGroups: { title: string; icon: LucideIcon; color: keyof typeof skillColors; items: string[] }[] = [
+const skillGroups: { title: string; purpose: string; items: string[]; more?: string }[] = [
   {
-    title: 'Data Engineering',
-    icon: Workflow,
-    color: 'cyan',
-    items: ['SQL', 'dbt', 'Airflow', 'Kestra', 'Mage AI', 'Airbyte', 'Spark', 'Kafka', 'Hadoop', 'Snowflake', 'Talend', 'Medallion'],
+    title: 'Ingest & orchestrate',
+    purpose: 'Getting data in, on time, every time.',
+    items: ['Python', 'Airflow', 'Kestra', 'Mage AI', 'Airbyte', 'Kafka', 'Web scraping', 'Talend'],
   },
   {
-    title: 'AI & Machine Learning',
-    icon: BrainCircuit,
-    color: 'pink',
-    items: ['LightGBM', 'scikit-learn', 'BigQuery ML', 'LangGraph', 'LangChain', 'Gemini', 'Azure OpenAI', 'RAG', 'AI Agents', 'Langfuse'],
+    title: 'Transform & model',
+    purpose: 'Clean, tested models the business can trust.',
+    items: ['SQL', 'dbt', 'BigQuery', 'Spark', 'Snowflake', 'Medallion', 'Hadoop', 'PL/SQL'],
   },
   {
-    title: 'Amazon Web Services',
-    icon: Cloud,
-    color: 'amber',
-    items: ['S3', 'Glue', 'Redshift', 'Lambda', 'Athena', 'IAM', 'EC2', 'RDS', 'SES'],
+    title: 'Machine learning & AI',
+    purpose: 'Models and agents that run in production.',
+    items: ['LightGBM', 'scikit-learn', 'BigQuery ML', 'LangGraph', 'LangChain', 'Gemini', 'Azure OpenAI', 'RAG', 'Langfuse'],
   },
   {
-    title: 'Google Cloud',
-    icon: Cloud,
-    color: 'sky',
-    items: ['BigQuery', 'Looker Studio', 'Dataflow', 'Pub/Sub', 'Cloud Storage', 'Compute Engine', 'Dataproc', 'Cloud Functions', 'Cloud Run'],
+    title: 'Store, build & serve',
+    purpose: 'Databases and APIs behind the products.',
+    items: ['PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'Cassandra', 'FastAPI', 'Java'],
   },
   {
-    title: 'Microsoft Azure',
-    icon: Cloud,
-    color: 'blue',
-    items: ['Azure Functions', 'Blob Storage', 'Azure OpenAI', 'PostgreSQL'],
+    title: 'Cloud & DevOps',
+    purpose: 'Shipping it reliably on three clouds.',
+    items: ['AWS', 'GCP', 'Azure', 'Docker', 'Terraform', 'GitHub Actions', 'Git · GitLab'],
+    more:
+      'AWS: S3, Glue, Redshift, Lambda, Athena, IAM, EC2, RDS, SES · GCP: BigQuery, Dataflow, Pub/Sub, Cloud Storage, Compute Engine, Dataproc, Cloud Functions, Cloud Run · Azure: Functions, Blob Storage, OpenAI.',
   },
   {
-    title: 'Databases',
-    icon: Database,
-    color: 'emerald',
-    items: ['PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'Cassandra', 'PL/SQL'],
-  },
-  {
-    title: 'Languages, APIs & DevOps',
-    icon: Code2,
-    color: 'purple',
-    items: ['Python', 'Java', 'SQL', 'FastAPI', 'Docker', 'Terraform', 'GitHub Actions', 'Git', 'GitLab'],
-  },
-  {
-    title: 'BI & Analytics',
-    icon: BarChart3,
-    color: 'indigo',
+    title: 'Analyse & visualise',
+    purpose: 'Putting the numbers in front of decision-makers.',
     items: ['Looker Studio', 'Power BI', 'DAX', 'Dataiku', 'KPI design', 'FinOps'],
+  },
+];
+
+const certifications = [
+  { status: 'Certified', title: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', href: AWS_BADGE, cta: 'Verify badge' },
+  {
+    status: 'Professional certificate',
+    title: 'IBM Data Engineering',
+    issuer: 'IBM · Coursera',
+    href: 'https://www.coursera.org/account/accomplishments/professional-cert/R3VCTZT4H887',
+    cta: 'Verify certificate',
+  },
+  {
+    status: 'Specialization',
+    title: 'NoSQL, Big Data & Spark',
+    issuer: 'IBM · Coursera',
+    href: 'https://www.coursera.org/account/accomplishments/specialization/3BSMCBVP2D75',
+    cta: 'Verify certificate',
+  },
+  {
+    status: 'Certificate',
+    title: 'Agile Project Management',
+    issuer: 'Google · Coursera',
+    href: 'https://www.coursera.org/account/accomplishments/verify/VU8WWTRDJQJN',
+    cta: 'Verify certificate',
+  },
+  {
+    status: 'Certificate',
+    title: 'Advanced SQL for Data Engineering',
+    issuer: '365 Data Science',
+    href: 'https://learn.365datascience.com/certificates/CC-A4B7A0EC0F/',
+    cta: 'Verify certificate',
+  },
+  {
+    status: 'Certificate',
+    title: 'Talend Data Integration',
+    issuer: 'Talend · Coursera',
+    href: 'https://www.coursera.org/account/accomplishments/verify/D8AXDXHLPJ4L',
+    cta: 'Verify certificate',
   },
 ];
 
 const education = [
   {
-    period: '2025 – 2026',
+    period: '2025 — 2026',
     degree: "Master's in Data Science",
     school: 'Université Claude Bernard Lyon 1',
-    description: 'Machine learning, statistical modelling, big data processing and enterprise data architecture.',
     place: 'Lyon, France',
-    badge: 'Master 2',
-    accent: { border: 'border-t-cyan-400', text: 'text-cyan-400' },
   },
   {
-    period: '2022 – 2025',
-    degree: 'Engineering Degree in Data Engineering',
-    school: 'ENSA Al Hoceima',
-    description: 'Distributed systems, databases, cloud computing, algorithms and software development.',
+    period: '2020 — 2025',
+    degree: 'Engineering degree in Data Engineering',
+    school: 'École Nationale des Sciences Appliquées (ENSA)',
     place: 'Al Hoceima, Morocco',
-    badge: 'State Engineer',
-    accent: { border: 'border-t-sky-400', text: 'text-sky-400' },
-  },
-  {
-    period: '2020 – 2022',
-    degree: 'Integrated Preparatory Cycle',
-    school: 'ENSA Al Hoceima',
-    description: 'Intensive foundation in mathematics, physics, computer science and engineering principles.',
-    place: 'Al Hoceima, Morocco',
-    badge: 'Prep',
-    accent: { border: 'border-t-indigo-400', text: 'text-indigo-400' },
   },
 ];
 
-const certifications = [
-  {
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    logo: awsLogo,
-    href: 'https://www.credly.com/badges/de5100d5-958e-49ca-982a-9d4f4ac4c24a/public_url',
-    cta: 'Verify badge',
-    hover: 'hover:border-amber-500/50',
-  },
-  {
-    title: 'IBM Data Engineering Professional',
-    issuer: 'IBM',
-    logo: ibmLogo,
-    href: 'https://www.coursera.org/account/accomplishments/professional-cert/R3VCTZT4H887',
-    cta: 'Verify certificate',
-    hover: 'hover:border-sky-500/50',
-  },
-  {
-    title: 'Agile Project Management',
-    issuer: 'Google',
-    logo: googleLogo,
-    href: 'https://www.coursera.org/account/accomplishments/verify/VU8WWTRDJQJN',
-    cta: 'Verify certificate',
-    hover: 'hover:border-indigo-500/50',
-  },
-  {
-    title: 'NoSQL, Big Data & Spark',
-    issuer: 'IBM Specialization',
-    logo: ibmLogo,
-    href: 'https://www.coursera.org/account/accomplishments/specialization/3BSMCBVP2D75',
-    cta: 'Verify certificate',
-    hover: 'hover:border-emerald-500/50',
-  },
-  {
-    title: 'Advanced SQL for Data Engineering',
-    issuer: '365 Data Science',
-    logo: dataScience365Logo,
-    href: 'https://learn.365datascience.com/certificates/CC-A4B7A0EC0F/',
-    cta: 'Verify certificate',
-    hover: 'hover:border-purple-500/50',
-  },
-  {
-    title: 'Talend Data Integration Prep',
-    issuer: 'Talend',
-    logo: talendLogo,
-    href: 'https://www.coursera.org/account/accomplishments/verify/D8AXDXHLPJ4L',
-    cta: 'Verify certificate',
-    hover: 'hover:border-rose-500/50',
-  },
+const languages = [
+  { name: 'Arabic', level: 'native' },
+  { name: 'Tamazight', level: 'native' },
+  { name: 'French', level: 'fluent' },
+  { name: 'English', level: 'professional' },
+  { name: 'Spanish', level: 'elementary' },
 ];
 
 function App() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [active, setActive] = useState('');
   const [scrolled, setScrolled] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Close the mobile menu on outside click
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        isMobileMenuOpen &&
-        menuRef.current &&
-        !menuRef.current.contains(event.target as Node) &&
-        buttonRef.current &&
-        !buttonRef.current.contains(event.target as Node)
-      ) {
-        setIsMobileMenuOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMobileMenuOpen]);
-
-  // Scroll progress bar, compact navbar and active nav item
-  useEffect(() => {
-    const sections = navItems.map((item) => item.href.slice(1));
-    const handleScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-      }
-      setScrolled(window.scrollY > 16);
-
-      const scrollPosition = window.scrollY + 200;
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el && scrollPosition >= el.offsetTop && scrollPosition < el.offsetTop + el.offsetHeight) {
-          setActiveSection(section);
-          break;
-        }
-      }
+    if (!menuOpen) return;
+    const close = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setMenuOpen(false);
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [menuOpen]);
+
+  // Header shadow + current section in the nav
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const y = window.scrollY + 160;
+      let current = '';
+      for (const { id } of navItems) {
+        const el = document.getElementById(id);
+        if (el && y >= el.offsetTop) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Feed the cursor position to .spotlight cards
-  useEffect(() => {
-    const handleMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.('.spotlight') as HTMLElement | null;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      el.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    };
-    document.addEventListener('pointermove', handleMove, { passive: true });
-    return () => document.removeEventListener('pointermove', handleMove);
-  }, []);
-
-  const handleCopyEmail = () => {
+  const copyEmail = () => {
     navigator.clipboard?.writeText(EMAIL);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
-      {/* Scroll progress */}
-      <div
-        ref={progressRef}
-        className="fixed top-0 left-0 right-0 h-0.5 z-[60] origin-left scale-x-0 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500"
-      />
+    <>
+      <a
+        href="#main"
+        className="fixed left-5 top-3 z-[100] -translate-y-[180%] rounded bg-ink px-5 py-3 text-cream focus:translate-y-0"
+      >
+        Skip to content
+      </a>
 
-      {/* Fixed Glass Navbar */}
-      <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          scrolled ? 'glass-nav shadow-lg shadow-black/30' : 'bg-transparent border-b border-transparent'
+      {/* HEADER */}
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-40 bg-paper/95 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? 'shadow-[0_1px_0_rgba(20,35,59,0.12)]' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`flex justify-between items-center transition-all duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
-            {/* Brand Logo */}
-            <a href="#about" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-cyan-500/20 group-hover:rotate-6 group-hover:scale-105 transition-transform duration-300">
-                MA
-              </div>
-              <span className="text-xl font-bold tracking-tight text-slate-100 group-hover:text-cyan-400 transition-colors">
-                Mohamed <span className="text-gradient">Afkir</span>
-              </span>
-            </a>
+        <div className="wrap flex h-[76px] items-center justify-between gap-8 lg:h-[88px]">
+          <a href="#home" className="flex shrink-0 items-center gap-3 text-[15px] font-bold" onClick={() => setMenuOpen(false)}>
+            <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-ink font-display text-sm font-bold text-cream">
+              MA
+              <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-[3px] border-paper bg-accent" />
+            </span>
+            Mohamed Afkir
+          </a>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1 border border-slate-800/60 bg-slate-900/60 p-1.5 rounded-full backdrop-blur-md">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.href.slice(1);
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                      isActive
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-semibold shadow-md shadow-cyan-500/20'
-                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50'
-                    }`}
-                  >
-                    {item.text}
-                  </a>
-                );
-              })}
-            </div>
-
-            {/* Mobile menu button */}
-            <button
-              ref={buttonRef}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-100 focus:outline-none"
-              aria-label="Toggle navigation"
-              aria-expanded={isMobileMenuOpen}
-            >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d={isMobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Drawer */}
-        {isMobileMenuOpen && (
-          <div ref={menuRef} className="lg:hidden bg-slate-900/95 border-b border-slate-800 backdrop-blur-xl px-4 pt-3 pb-6 space-y-1">
+          <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
             {navItems.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                  activeSection === item.href.slice(1)
-                    ? 'text-cyan-400 bg-slate-800/60'
-                    : 'text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60'
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={active === item.id ? 'true' : undefined}
+                className={`relative inline-flex min-h-[44px] items-center text-sm font-semibold after:absolute after:inset-x-0 after:bottom-1.5 after:h-[3px] after:origin-left after:rounded-full after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+                  active === item.id ? 'after:scale-x-100' : 'after:scale-x-0'
                 }`}
               >
                 {item.text}
               </a>
             ))}
-          </div>
-        )}
-      </nav>
+            <a href={`mailto:${EMAIL}`} className="btn-primary group min-h-[44px] px-5 text-[13px]">
+              Let's talk <span aria-hidden="true" className="nudge">→</span>
+            </a>
+          </nav>
 
-      {/* HERO SECTION */}
-      <section id="about" className="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid pointer-events-none" />
-        <div className="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute top-40 right-1/4 w-96 h-96 bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 flex flex-col items-start">
-              <Reveal>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs sm:text-sm font-medium hover:bg-emerald-500/15 transition-colors"
-                >
-                  <PulseDot />
-                  Available immediately · France & Europe
-                  <ChevronRight className="w-4 h-4" />
-                </a>
-              </Reveal>
-
-              <Reveal delay={80}>
-                <h1 className="text-5xl sm:text-7xl font-extrabold text-slate-100 tracking-tight leading-[1.02]">
-                  Mohamed{' '}
-                  <span className="text-gradient bg-[length:200%_auto] animate-gradient-x">Afkir</span>
-                </h1>
-              </Reveal>
-
-              <Reveal delay={160}>
-                <p className="mt-5 h-9 sm:h-11 text-2xl sm:text-4xl font-semibold font-mono text-slate-200">
-                  <span className="text-cyan-400">&gt;</span> <Typewriter words={ROLES} />
-                </p>
-              </Reveal>
-
-              <Reveal delay={240}>
-                <p className="mt-7 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                  I build <strong className="text-slate-100 font-semibold">robust data pipelines</strong>, model data and
-                  ship <strong className="text-slate-100 font-semibold">data & AI products</strong> that turn raw data into
-                  reliable decisions: from scrapers and Medallion pipelines to ML models, AI agents and decision dashboards,
-                  across <strong className="text-slate-100 font-semibold">AWS, GCP and Azure</strong>.
-                </p>
-              </Reveal>
-
-              <Reveal delay={320}>
-                <div className="flex flex-wrap gap-4 mt-9 mb-10">
-                  <a
-                    href="#experience"
-                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-slate-950 font-bold text-base hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 shadow-xl shadow-cyan-500/20 group"
-                  >
-                    See my work
-                    <ChevronRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 font-semibold text-base hover:border-cyan-500/50 hover:text-cyan-300 hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-md"
-                  >
-                    <Send className="w-4 h-4 mr-2" />
-                    Get in touch
-                  </a>
-                </div>
-              </Reveal>
-
-              <Reveal delay={400} className="w-full">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-slate-400 pt-5 border-t border-slate-800/80 w-full">
-                  <span className="text-xs uppercase tracking-[0.2em] font-mono text-slate-500">Connect</span>
-                  <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm">
-                    <Github className="w-5 h-5" /> GitHub
-                  </a>
-                  <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm">
-                    <Linkedin className="w-5 h-5" /> LinkedIn
-                  </a>
-                  <a href={`mailto:${EMAIL}`} className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm">
-                    <Mail className="w-5 h-5" /> Email
-                  </a>
-                  <span className="flex items-center gap-1.5 text-sm text-slate-500">
-                    <MapPin className="w-4 h-4" /> Mobile · France, Europe
-                  </span>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Profile Card */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <Reveal delay={200} className="w-full max-w-sm">
-                <div className="relative group">
-                  <div className="absolute -inset-1 bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 rounded-[2rem] blur-2xl opacity-40 group-hover:opacity-70 transition duration-700" />
-
-                  <div className="relative glass-card p-3 rounded-[1.75rem]">
-                    <div className="relative overflow-hidden rounded-2xl bg-slate-950">
-                      <img
-                        src={profile}
-                        alt="Mohamed Afkir"
-                        className="w-full h-[22rem] sm:h-[26rem] object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent" />
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/70 p-3 backdrop-blur-md">
-                        <PulseDot />
-                        <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-[0.2em] font-mono text-slate-400">Currently</p>
-                          <p className="text-sm font-semibold text-slate-100 truncate">Data & AI Engineer @ SuperLaab</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 mt-3 text-center">
-                      <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80">
-                        <p className="text-xl font-bold text-gradient">Multi-Cloud</p>
-                        <p className="text-xs text-slate-400 font-medium">AWS · GCP · Azure</p>
-                      </div>
-                      <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80">
-                        <p className="text-xl font-bold text-gradient-purple">AWS</p>
-                        <p className="text-xs text-slate-400 font-medium">Certified Cloud Practitioner</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Floating tech chips */}
-                  <div className="hidden sm:flex absolute -left-12 top-12 items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 font-mono text-xs text-slate-200 shadow-xl backdrop-blur-md animate-float">
-                    <Layers className="w-4 h-4 text-cyan-400" /> dbt · BigQuery
-                  </div>
-                  <div className="hidden sm:flex absolute -right-10 top-1/2 items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 font-mono text-xs text-slate-200 shadow-xl backdrop-blur-md animate-float [animation-delay:2s]">
-                    <Bot className="w-4 h-4 text-pink-400" /> LangGraph · Gemini
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="inline-flex min-h-[44px] items-center gap-3 rounded-lg bg-paper-deep px-4 text-sm font-semibold md:hidden"
+          >
+            Menu
+            <span aria-hidden="true" className="grid w-5 gap-[5px]">
+              <span className={`block h-0.5 w-5 bg-current transition-transform ${menuOpen ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+              <span className={`block h-0.5 w-5 bg-current transition-transform ${menuOpen ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+            </span>
+          </button>
         </div>
-      </section>
 
-      {/* TECH MARQUEE */}
-      <section aria-label="Tech stack" className="py-6 bg-slate-900/40 border-y border-slate-800/80 backdrop-blur-md overflow-hidden">
-        <div className="marquee-mask">
-          <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-            {[...marqueeStack, ...marqueeStack].map((tech, i) => (
-              <span
-                key={`${tech}-${i}`}
-                aria-hidden={i >= marqueeStack.length}
-                className="mx-6 flex items-center gap-3 whitespace-nowrap font-mono text-sm sm:text-base text-slate-400 hover:text-cyan-300 transition-colors"
+        {menuOpen && (
+          <nav id="mobile-menu" aria-label="Mobile" className="wrap animate-arrive pb-6 md:hidden">
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[48px] items-center border-b border-ink/10 text-base font-semibold"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400/70" />
-                {tech}
+                {item.text}
+              </a>
+            ))}
+            <a href={`mailto:${EMAIL}`} className="btn-primary mt-5 w-full">
+              Let's talk →
+            </a>
+          </nav>
+        )}
+      </header>
+
+      <main id="main">
+        {/* HERO */}
+        <section id="home" className="wrap grid gap-x-20 gap-y-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.3fr_0.9fr] lg:pb-24 lg:pt-20">
+          <div className="flex flex-col">
+            <p className="mb-8 inline-flex w-fit animate-arrive items-center gap-2.5 rounded-full bg-paper-deep px-3.5 py-1.5 text-sm font-semibold">
+              <PulseDot /> Available immediately
+            </p>
+
+            <h1 className="font-display text-[clamp(4rem,16vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] lg:text-[clamp(6rem,9.6vw,9rem)]">
+              <span className="block animate-arrive">Mohamed</span>
+              <span className="block animate-arrive pl-[0.5em] [animation-delay:70ms]">
+                Afkir<span className="text-accent">.</span>
               </span>
+            </h1>
+
+            <p className="mt-8 animate-arrive font-display text-2xl font-semibold tracking-[-0.02em] [animation-delay:120ms] sm:text-[1.75rem]">
+              Data & AI Engineer
+            </p>
+            <p className="mt-4 max-w-xl animate-arrive text-lg leading-relaxed text-ink-muted [animation-delay:150ms]">
+              I build robust data pipelines, model data and ship data & AI products that turn raw data into reliable
+              decisions: from scrapers and Medallion pipelines to ML models, AI agents and dashboards.
+            </p>
+
+            <div className="mt-9 flex animate-arrive flex-wrap gap-3 [animation-delay:190ms]">
+              <a href="#experience" className="btn-primary group">
+                Explore my experience <span aria-hidden="true" className="nudge">↘</span>
+              </a>
+              <a href="#contact" className="btn-outline">
+                Get in touch
+              </a>
+            </div>
+
+            <div className="mt-10 flex animate-arrive flex-wrap items-center gap-x-8 gap-y-3 text-sm text-ink-muted [animation-delay:230ms] lg:mt-auto lg:pt-12">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4" /> Based in France · mobile across Europe
+              </span>
+              <a href={AWS_BADGE} target="_blank" rel="noopener noreferrer" className="group link-underline inline-flex items-center gap-2 hover:text-ink">
+                AWS Certified Cloud Practitioner <span aria-hidden="true" className="nudge">↗</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Portrait */}
+          <div className="relative w-[min(88%,420px)] animate-arrive justify-self-center self-center [animation-delay:100ms] lg:justify-self-end">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] bg-ink sm:translate-x-5 sm:translate-y-5" />
+            <div className="group relative overflow-hidden rounded-[28px] bg-paper-deep">
+              <img
+                src={profile}
+                alt="Portrait of Mohamed Afkir"
+                width={807}
+                height={865}
+                className="aspect-[807/865] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-x-3 bottom-3 grid grid-cols-3 overflow-hidden rounded-2xl bg-ink/95 text-cream backdrop-blur transition-all duration-500 [@media(hover:hover)]:translate-y-[calc(100%+1rem)] [@media(hover:hover)]:opacity-0 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100">
+                <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="grid h-14 place-items-center hover:bg-ink-soft">
+                  <Github className="h-5 w-5" />
+                </a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid h-14 place-items-center hover:bg-ink-soft">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+                <a href={`mailto:${EMAIL}`} aria-label="Email" className="grid h-14 place-items-center hover:bg-ink-soft">
+                  <Mail className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+            <a
+              href="#experience"
+              className="absolute -left-4 top-7 -rotate-6 rounded-lg bg-accent px-3 py-2 font-mono text-xs font-semibold text-ink shadow-lg shadow-ink/20 transition-transform hover:-rotate-3 sm:-left-8"
+            >
+              Currently @ SuperLaab
+            </a>
+          </div>
+        </section>
+
+        {/* IMPACT NUMBERS */}
+        <section aria-label="Impact in numbers" className="wrap">
+          <div className="grid grid-cols-2 gap-px border-y border-ink/15 bg-ink/15 lg:grid-cols-4">
+            {impactStats.map((stat, i) => (
+              <div key={stat.label} className="bg-paper px-1 py-8 sm:px-6 sm:py-10">
+                <Reveal delay={i * 80}>
+                  <p className="font-display text-5xl font-semibold tracking-[-0.045em] sm:text-6xl">
+                    <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
+                  </p>
+                  <p className="mt-3 font-semibold">{stat.label}</p>
+                  <p className="mt-1 font-mono text-xs text-ink-muted">{stat.context}</p>
+                </Reveal>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* IMPACT NUMBERS */}
-      <section aria-label="Impact" className="pt-20 pb-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {impactStats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 90} className="h-full">
-              <div className="glass-card spotlight h-full rounded-2xl p-5 sm:p-6">
-                <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                  <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
-                </p>
-                <p className="mt-2 text-sm sm:text-base font-semibold text-slate-200">{stat.label}</p>
-                <p className="mt-1 text-xs font-mono text-slate-500">{stat.context}</p>
+        <ExperienceSection />
+
+        <ProjectsSection />
+
+        {/* SKILLS */}
+        <section id="skills" className="bg-paper-deep py-24 sm:py-32">
+          <div className="wrap">
+            <SectionHeading index="03" label="Skills" title="Technical expertise" intro="Grouped by what each tool does for the data, from the first ingestion to the last dashboard." />
+
+            <div className="grid gap-16 lg:grid-cols-[minmax(0,2.2fr)_minmax(260px,1fr)] lg:gap-20">
+              <div className="grid gap-14 sm:grid-cols-2 sm:gap-x-12">
+                {skillGroups.map((group, i) => (
+                  <Reveal key={group.title} delay={(i % 2) * 80}>
+                    <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">{group.title}</h3>
+                    <p className="mt-2 text-ink-muted">{group.purpose}</p>
+                    <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
+                      {group.items.map((item) => (
+                        <li key={item} className="flex items-center gap-3 text-[15px]">
+                          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ink" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    {group.more && <p className="mt-5 text-sm leading-[1.8] text-ink-muted">{group.more}</p>}
+                  </Reveal>
+                ))}
+              </div>
+
+              {/* Certifications */}
+              <Reveal className="lg:sticky lg:top-28 lg:self-start">
+                <aside id="certifications" className="rounded-2xl bg-paper p-7 sm:p-8">
+                  <img src={awsLogo} alt="" className="mb-6 h-12 w-auto" />
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">Certifications</h3>
+                  <ul className="mt-2 divide-y divide-ink/10">
+                    {certifications.map((cert) => (
+                      <li key={cert.title} className="py-5">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-deep">
+                          {cert.status}
+                        </span>
+                        <h4 className="mt-1.5 text-[17px] font-semibold leading-snug">{cert.title}</h4>
+                        <p className="mt-0.5 text-sm text-ink-muted">{cert.issuer}</p>
+                        <a
+                          href={cert.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group link-underline mt-1 inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold"
+                        >
+                          {cert.cta} <span aria-hidden="true" className="nudge">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT + EDUCATION */}
+        <section id="about" className="py-24 sm:py-32">
+          <div className="wrap grid gap-16 lg:grid-cols-[1.25fr_1fr] lg:gap-28">
+            <div>
+              <SectionHeading index="04" label="About" title="About me" className="mb-10" />
+              <Reveal>
+                <div className="grid max-w-[54ch] gap-6 text-lg leading-[1.7] text-ink-muted">
+                  <p>
+                    I'm a <strong className="font-semibold text-ink">Data Engineer</strong> with a focus on the Modern Data
+                    Stack and AI. I design robust pipelines, model data and build data & AI products that turn raw data into
+                    decisions people can rely on.
+                  </p>
+                  <p>
+                    I've done it for retail and e-commerce clients, from centralising the data to the dashboards the business
+                    uses every day. Today I'm building <strong className="font-semibold text-ink">SuperSakan</strong>'s data
+                    platform: scrapers, price models and an AI agent, all running on AWS.
+                  </p>
+                  <p>Away from the keyboard: novels and essays, football, and a steady stream of tech news.</p>
+                </div>
+                <ul className="mt-9 flex flex-wrap gap-2">
+                  {languages.map((lang) => (
+                    <li key={lang.name} className="rounded-full border border-ink/15 px-3 py-1 text-sm">
+                      <span className="font-semibold">{lang.name}</span> <span className="text-ink-muted">· {lang.level}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#contact" className="group link-underline mt-9 inline-flex min-h-[44px] items-center gap-3 text-[15px] font-semibold">
+                  Let's work together <span aria-hidden="true" className="nudge">→</span>
+                </a>
+              </Reveal>
+            </div>
+
+            <Reveal delay={100} className="lg:pt-[9.5rem]">
+              <h3 className="mb-8 font-display text-[1.75rem] font-semibold tracking-[-0.03em]">Education</h3>
+              <ol className="border-t border-ink/15">
+                {education.map((edu) => (
+                  <li key={edu.degree} className="flex gap-5 border-b border-ink/15 py-7">
+                    <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-paper-deep font-display text-sm font-bold">
+                      {edu.degree.startsWith('Master') ? 'M2' : 'Eng'}
+                    </span>
+                    <div>
+                      <p className="font-mono text-sm text-ink-muted">{edu.period}</p>
+                      <h4 className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.02em] sm:text-[1.35rem]">{edu.degree}</h4>
+                      <p className="mt-2">{edu.school}</p>
+                      <p className="text-sm text-ink-muted">{edu.place}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="bg-ink py-24 text-cream sm:py-32 [color-scheme:dark]">
+          <div className="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+            <Reveal>
+              <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-mist sm:text-sm">
+                <span className="text-accent">05</span>
+                <span className="h-px w-10 bg-mist/40" />
+                Contact
+              </p>
+              <h2 className="font-display text-[clamp(2.75rem,8vw,5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+                Let's build something reliable<span className="text-accent">.</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
+                Open to Data Engineer, Analytics Engineer and Data & AI Engineer roles. Available immediately, mobile across
+                France and Europe.
+              </p>
+            </Reveal>
+
+            <Reveal delay={100} className="flex flex-col items-start">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="link-underline font-display text-[clamp(1.15rem,2.2vw,1.85rem)] font-semibold tracking-[-0.02em] [overflow-wrap:anywhere]"
+              >
+                {EMAIL}
+              </a>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={`mailto:${EMAIL}`} className="btn-accent group">
+                  Write me an email <span aria-hidden="true" className="nudge">→</span>
+                </a>
+                <button type="button" onClick={copyEmail} className="btn-outline-light">
+                  {copied ? 'Copied ✓' : 'Copy email'}
+                </button>
+              </div>
+              <div className="mt-9 flex flex-wrap gap-6 text-[15px]">
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[44px] items-center gap-2.5 hover:underline hover:underline-offset-4">
+                  <Linkedin className="h-5 w-5 transition-transform group-hover:-translate-y-0.5" /> LinkedIn
+                </a>
+                <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[44px] items-center gap-2.5 hover:underline hover:underline-offset-4">
+                  <Github className="h-5 w-5 transition-transform group-hover:-translate-y-0.5" /> GitHub
+                </a>
               </div>
             </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <ExperienceSection />
-
-      <ProjectsSection />
-
-      {/* SKILLS SECTION */}
-      <section id="skills" className="py-24 bg-slate-900/30 border-y border-slate-800/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            icon={Database}
-            eyebrow="Technical matrix"
-            title="Skills &"
-            highlight="Technologies"
-            subtitle="The Modern Data Stack end to end: ingestion, transformation, orchestration, ML, AI agents and BI, on three clouds."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {skillGroups.map((group, i) => {
-              const c = skillColors[group.color];
-              const Icon = group.icon;
-              return (
-                <Reveal key={group.title} delay={(i % 4) * 80} className="h-full">
-                  <div className="glass-card spotlight h-full rounded-2xl p-6">
-                    <div className="flex items-center gap-3 mb-4">
-                      <Icon className={`w-6 h-6 ${c.icon}`} />
-                      <h3 className="text-lg font-bold text-slate-100">{group.title}</h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.map((item) => (
-                        <span key={item} className={`px-2.5 py-1 rounded-lg border text-xs font-mono ${c.chip}`}>
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
           </div>
-        </div>
-      </section>
-
-      {/* EDUCATION SECTION */}
-      <section id="education" className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader icon={GraduationCap} eyebrow="Academic background" title="Education &" highlight="Degrees" />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {education.map((edu, i) => (
-              <Reveal key={edu.degree} delay={i * 100} className="h-full">
-                <div className={`glass-card spotlight h-full p-6 rounded-2xl flex flex-col justify-between border-t-4 ${edu.accent.border}`}>
-                  <div>
-                    <span className={`text-xs font-mono uppercase tracking-widest block mb-2 ${edu.accent.text}`}>{edu.period}</span>
-                    <h3 className="text-xl font-bold text-slate-100 mb-2">{edu.degree}</h3>
-                    <p className="text-slate-300 font-medium mb-4">{edu.school}</p>
-                    <p className="text-slate-400 text-sm leading-relaxed">{edu.description}</p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
-                    <span>{edu.place}</span>
-                    <span className={`font-semibold ${edu.accent.text}`}>{edu.badge}</span>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CERTIFICATIONS SECTION */}
-      <section id="certifications" className="py-24 bg-slate-900/30 border-y border-slate-800/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader icon={Award} eyebrow="Verified credentials" title="Certifications &" highlight="Badges" />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certifications.map((cert, i) => (
-              <Reveal key={cert.title} delay={(i % 3) * 90} className="h-full">
-                <a
-                  href={cert.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`glass-card spotlight group h-full p-6 rounded-2xl flex items-center gap-4 hover:-translate-y-1 ${cert.hover}`}
-                >
-                  <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                    <img src={cert.logo} alt={cert.issuer} loading="lazy" className="w-full h-full object-contain" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-base font-bold text-slate-100 truncate">{cert.title}</h3>
-                    <p className="text-xs text-slate-400 mb-2">{cert.issuer}</p>
-                    <span className="inline-flex items-center text-xs font-semibold text-cyan-400 group-hover:text-cyan-300">
-                      {cert.cta}
-                      <ArrowUpRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </span>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT SECTION */}
-      <section id="contact" className="py-28 relative overflow-hidden">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-cyan-500/10 blur-[140px] rounded-full pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <Reveal>
-            <div className="rounded-3xl p-px bg-gradient-to-r from-cyan-500/60 via-indigo-500/40 to-emerald-400/60 bg-[length:200%_200%] animate-gradient-x shadow-2xl shadow-cyan-500/10">
-              <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-slate-950/95 px-6 py-12 sm:px-14 sm:py-16 text-center">
-                <div className="absolute inset-0 bg-grid pointer-events-none" />
-
-                <div className="relative">
-                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-6 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-sm font-medium">
-                    <PulseDot /> Available immediately
-                  </div>
-                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-100 mb-5">
-                    Let's build your next <span className="text-gradient">data product</span>
-                  </h2>
-                  <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-                    Open to Data Engineer, Analytics Engineer and Data & AI Engineer roles, mobile across France and Europe.
-                    Have a role or a project in mind? I'd love to hear about it.
-                  </p>
-
-                  <p className="text-[11px] uppercase tracking-[0.2em] font-mono text-slate-500 mb-2">Email</p>
-                  <p className="text-lg sm:text-2xl font-mono font-bold text-slate-100 mb-8 break-all">{EMAIL}</p>
-
-                  <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                    <button
-                      onClick={handleCopyEmail}
-                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-cyan-500/20"
-                    >
-                      {copiedEmail ? (
-                        <>
-                          <Check className="w-4 h-4 mr-2" /> Email copied!
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4 mr-2" /> Copy email
-                        </>
-                      )}
-                    </button>
-                    <a
-                      href={`mailto:${EMAIL}`}
-                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:-translate-y-0.5 transition-all duration-300"
-                    >
-                      <Send className="w-4 h-4 mr-2 text-cyan-400" /> Send an email
-                    </a>
-                    <a
-                      href={LINKEDIN}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:-translate-y-0.5 transition-all duration-300"
-                    >
-                      <Linkedin className="w-4 h-4 mr-2 text-cyan-400" /> LinkedIn
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* FOOTER */}
-      <footer className="py-10 bg-slate-950 border-t border-slate-900 text-slate-400 text-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-slate-950 text-xs">
-              MA
-            </div>
-            <div>
-              <p className="font-semibold text-slate-200">Mohamed Afkir</p>
-              <p className="text-xs font-mono text-slate-500">© {new Date().getFullYear()} · Built with React, TypeScript & Tailwind</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-5">
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cyan-400 transition-colors">
-              <Github className="w-5 h-5" />
-            </a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cyan-400 transition-colors">
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a href={`mailto:${EMAIL}`} aria-label="Email" className="hover:text-cyan-400 transition-colors">
-              <Mail className="w-5 h-5" />
-            </a>
-            <a
-              href="#about"
-              aria-label="Back to top"
-              className="ml-2 p-2 rounded-lg border border-slate-800 bg-slate-900 hover:border-cyan-500/50 hover:text-cyan-400 transition-colors"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </a>
-          </div>
+      <footer className="wrap flex flex-wrap items-center justify-between gap-6 py-7 text-sm">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-lg bg-ink font-display text-xs font-bold text-cream">MA</span>
+          <span>© {new Date().getFullYear()} Mohamed Afkir</span>
         </div>
+        <a href="#home" className="group inline-flex min-h-[44px] items-center gap-2 hover:underline hover:underline-offset-4">
+          Back to top <span aria-hidden="true" className="inline-block transition-transform group-hover:-translate-y-0.5">↑</span>
+        </a>
       </footer>
-    </div>
+    </>
   );
 }
 

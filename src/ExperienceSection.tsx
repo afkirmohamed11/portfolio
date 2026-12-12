@@ -1,39 +1,5 @@
 import { Fragment } from 'react';
-import { ArrowRight, Briefcase, Building2, Calendar, MapPin } from 'lucide-react';
-import { PulseDot, Reveal, Rich, SectionHeader } from './components/ui';
-
-const accents = {
-  emerald: {
-    text: 'text-emerald-400',
-    node: 'border-emerald-400 shadow-emerald-500/40',
-    dot: 'bg-emerald-400',
-    chip: 'bg-emerald-950/40 border-emerald-500/25 text-emerald-300',
-    logo: 'from-emerald-400 to-cyan-500',
-  },
-  cyan: {
-    text: 'text-cyan-400',
-    node: 'border-cyan-400 shadow-cyan-500/40',
-    dot: 'bg-cyan-400',
-    chip: 'bg-cyan-950/40 border-cyan-500/25 text-cyan-300',
-    logo: 'from-cyan-400 to-blue-600',
-  },
-  sky: {
-    text: 'text-sky-400',
-    node: 'border-sky-400 shadow-sky-500/40',
-    dot: 'bg-sky-400',
-    chip: 'bg-sky-950/40 border-sky-500/25 text-sky-300',
-    logo: 'from-sky-400 to-indigo-500',
-  },
-  indigo: {
-    text: 'text-indigo-400',
-    node: 'border-indigo-400 shadow-indigo-500/40',
-    dot: 'bg-indigo-400',
-    chip: 'bg-indigo-950/40 border-indigo-500/25 text-indigo-300',
-    logo: 'from-indigo-400 to-purple-500',
-  },
-};
-
-type Accent = (typeof accents)[keyof typeof accents];
+import { DisclosureIcon, PulseDot, Reveal, Rich, SectionHeading } from './components/ui';
 
 interface Mission {
   client: string;
@@ -49,10 +15,10 @@ interface Job {
   location: string;
   period: string;
   current?: boolean;
-  accent: keyof typeof accents;
   context?: string;
+  headline: string;
   flow?: string[];
-  highlights?: { value: string; label: string }[];
+  highlights: { value: string; label: string }[];
   bullets?: string[];
   missions?: Mission[];
   stack: string[];
@@ -65,17 +31,16 @@ const jobs: Job[] = [
     product: 'SuperSakan',
     initials: 'SL',
     location: 'Remote',
-    period: 'Oct 2026 – Present',
+    period: 'Oct 2026 — Present',
     current: true,
-    accent: 'emerald',
     context:
-      '**SuperSakan** is a real-estate platform for Morocco: listings from professionals, a price estimator, market statistics, a CRM for agencies and an AI assistant.',
+      'SuperSakan is a real-estate platform for Morocco: listings from professionals, a price estimator, market statistics, a CRM for agencies and an AI assistant.',
+    headline: 'Building the data & AI backbone of a real-estate platform, from scrapers to price models and an AI agent.',
     flow: ['8 scrapers', 'Clean · normalise · dedup', 'PostgreSQL', 'SQL analytics · LightGBM', 'FastAPI · AI agent', 'AWS'],
     highlights: [
       { value: '8', label: 'real-estate scrapers' },
       { value: '4', label: 'LightGBM models trained daily' },
       { value: '15%', label: 'median error on apartments' },
-      { value: 'CI/CD', label: 'auto-deploy & rollback on AWS' },
     ],
     bullets: [
       'Built ==8 real-estate scrapers== (Avito, Mubawab, Agenz, …) and a **daily incremental pipeline**: cleaning, normalisation of cities, neighbourhoods and property types, **cross-portal deduplication** and import into **PostgreSQL**.',
@@ -87,7 +52,7 @@ const jobs: Job[] = [
     ],
     stack: [
       'Python', 'SQL', 'PostgreSQL', 'LightGBM', 'scikit-learn', 'LangGraph', 'Gemini', 'FastAPI',
-      'AWS EC2', 'AWS RDS', 'AWS S3', 'AWS SES', 'Docker', 'GitHub Actions', 'Git',
+      'AWS (EC2, RDS, S3, SES)', 'Docker', 'GitHub Actions',
     ],
   },
   {
@@ -95,14 +60,13 @@ const jobs: Job[] = [
     company: 'Yuri & Neil',
     initials: 'YN',
     location: 'Paris, France',
-    period: 'Feb – Aug 2026',
-    accent: 'cyan',
-    context: 'Two client missions for **fashion retail & e-commerce** brands, from data centralisation to decision dashboards.',
+    period: 'Feb — Aug 2026',
+    context: 'Two client missions for fashion retail & e-commerce brands, from data centralisation to decision dashboards.',
+    headline: 'Turning retail and e-commerce data into decisions for IKKS and Mes Demoiselles Paris.',
     highlights: [
       { value: '800+', label: 'stores analysed' },
       { value: '−30%', label: 'BigQuery costs' },
       { value: '−60%', label: 'processing time' },
-      { value: '+20%', label: 'revenue, backed by KPI dashboards' },
     ],
     missions: [
       {
@@ -132,8 +96,8 @@ const jobs: Job[] = [
       },
     ],
     stack: [
-      'SQL', 'dbt', 'GCP', 'BigQuery', 'BigQuery ML', 'Airbyte', 'Mage AI', 'Looker Studio', 'Kestra',
-      'Gemini Enterprise', 'Python', 'Cloud Run', 'Git', 'GitHub', 'Jira',
+      'SQL', 'dbt', 'BigQuery', 'BigQuery ML', 'Airbyte', 'Mage AI', 'Kestra', 'Looker Studio', 'Gemini Enterprise',
+      'Python', 'Cloud Run', 'Jira',
     ],
   },
   {
@@ -141,8 +105,8 @@ const jobs: Job[] = [
     company: 'Wasit',
     initials: 'W',
     location: 'Tallinn, Estonia',
-    period: 'Feb – Jul 2025',
-    accent: 'sky',
+    period: 'Feb — Jul 2025',
+    headline: 'A serverless multi-agent assistant that answers farmers on WhatsApp in about 4 seconds.',
     highlights: [
       { value: '4s', label: 'average response time' },
       { value: '3', label: 'Azure Functions deployed' },
@@ -154,22 +118,18 @@ const jobs: Job[] = [
       'Integrated a **RAG** pipeline that delivers personalised, contextual answers from ==10+ sources and documents==.',
       'Designed and managed a **PostgreSQL** schema for semantic search and for tracking ==3+ agricultural projects==.',
     ],
-    stack: [
-      'Python', 'Azure Functions', 'Azure OpenAI', 'LangChain', 'RAG', 'PostgreSQL', 'Azure Blob Storage',
-      'Twilio', 'Langfuse', 'Git', 'GitHub',
-    ],
+    stack: ['Python', 'Azure Functions', 'Azure OpenAI', 'LangChain', 'PostgreSQL', 'Blob Storage', 'Twilio', 'Langfuse'],
   },
   {
     role: 'Data Engineer',
     company: 'Shiftbricks',
     initials: 'SB',
     location: 'Morocco',
-    period: 'May – Sep 2024',
-    accent: 'indigo',
+    period: 'May — Sep 2024',
+    headline: 'Turning Arabic legal documents into structured, AI-ready data with OCR and LLMs.',
     highlights: [
       { value: '80+', label: 'Arabic legal documents' },
       { value: '15+', label: 'fields extracted per document' },
-      { value: 'OCR+LLM', label: 'Tesseract · EasyOCR · Cohere' },
     ],
     bullets: [
       'Designed a **Medallion-architecture** data pipeline that processes ==80+ Arabic legal documents==, with automatic extraction and structuring into JSON schemas.',
@@ -178,26 +138,18 @@ const jobs: Job[] = [
       'Automated processing with **Airflow** and built a **FARM** interface (FastAPI, React) used by experts for validation.',
       'Containerised everything with **Docker** for easy deployment and scalability.',
     ],
-    stack: [
-      'Python', 'MongoDB', 'Airflow', 'FastAPI', 'React', 'Docker', 'Tesseract', 'EasyOCR', 'Cohere', 'Git', 'GitLab',
-    ],
+    stack: ['Python', 'Airflow', 'MongoDB', 'Tesseract', 'EasyOCR', 'Cohere', 'FastAPI', 'React', 'Docker'],
   },
 ];
 
-const highlightCols: Record<number, string> = {
-  2: 'grid-cols-2',
-  3: 'grid-cols-2 sm:grid-cols-3',
-  4: 'grid-cols-2 lg:grid-cols-4',
-};
-
-function Bullets({ items, accent }: { items: string[]; accent: Accent }) {
+function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3 text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+    <ul className="grid gap-4">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3">
-          <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`} />
+        <li key={item} className="flex gap-3 text-[15px] sm:text-base leading-relaxed text-ink-muted">
+          <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent-deep" />
           <span>
-            <Rich text={item} accent={accent.text} />
+            <Rich text={item} />
           </span>
         </li>
       ))}
@@ -205,164 +157,127 @@ function Bullets({ items, accent }: { items: string[]; accent: Accent }) {
   );
 }
 
-function JobCard({ job }: { job: Job }) {
-  const a = accents[job.accent];
-
-  const body = (
-    <div className="p-6 sm:p-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-        <div className="flex items-start gap-4">
-          <div
-            className={`w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br ${a.logo} grid place-items-center font-bold text-slate-950 shadow-lg`}
-          >
-            {job.initials}
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-100">{job.role}</h3>
-              {job.current && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
-                  <PulseDot /> Current
-                </span>
-              )}
-            </div>
-            <p className={`text-base sm:text-lg font-semibold ${a.text}`}>
-              {job.company}
-              {job.product && <span className="text-slate-400 font-medium"> · {job.product}</span>}
-            </p>
-          </div>
+function JobEntry({ job }: { job: Job }) {
+  return (
+    <article className="grid gap-10 border-t border-ink/15 py-12 sm:py-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      {/* Context column */}
+      <div className="flex flex-col items-start">
+        <div
+          className={`mb-7 grid h-14 w-14 place-items-center rounded-2xl font-display text-lg font-bold ${
+            job.current ? 'bg-ink text-accent' : 'bg-paper-deep text-ink'
+          }`}
+        >
+          {job.initials}
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-slate-400">
-          <span className="flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-800/70 px-3 py-1">
-            <MapPin className={`w-3.5 h-3.5 ${a.text}`} /> {job.location}
-          </span>
-          <span className="flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-800/70 px-3 py-1">
-            <Calendar className={`w-3.5 h-3.5 ${a.text}`} /> {job.period}
-          </span>
-        </div>
-      </div>
-
-      {/* Product / context */}
-      {job.context && (
-        <div className="mb-6 flex gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          <Building2 className={`w-5 h-5 shrink-0 mt-0.5 ${a.text}`} />
-          <p>
-            <Rich text={job.context} accent={a.text} />
-          </p>
-        </div>
-      )}
-
-      {/* Data flow */}
-      {job.flow && (
-        <div className="mb-6">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-3">Data flow I built</p>
-          <div className="flex flex-wrap items-center gap-2">
-            {job.flow.map((step, i) => (
-              <Fragment key={step}>
-                <span className="rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-200">
-                  {step}
-                </span>
-                {i < job.flow!.length - 1 && <ArrowRight className={`w-4 h-4 ${a.text} opacity-70`} />}
-              </Fragment>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Key numbers */}
-      {job.highlights && (
-        <div className={`grid ${highlightCols[job.highlights.length] ?? 'grid-cols-2'} gap-3 mb-6`}>
-          {job.highlights.map((h) => (
-            <div key={h.label} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <p className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${a.text}`}>{h.value}</p>
-              <p className="mt-1 text-xs text-slate-400 leading-snug">{h.label}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {job.bullets && <Bullets items={job.bullets} accent={a} />}
-
-      {job.missions && (
-        <div className="space-y-4">
-          {job.missions.map((m) => (
-            <div
-              key={m.client}
-              className="rounded-xl border border-slate-800/90 bg-slate-900/50 p-5 sm:p-6 transition-colors hover:border-cyan-500/30"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="rounded border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">
-                    Client
-                  </span>
-                  <h4 className="text-lg font-bold text-slate-100">{m.client}</h4>
-                </div>
-                <span className="rounded-full border border-slate-700 bg-slate-800/90 px-3 py-1 font-mono text-xs text-cyan-400">
-                  {m.duration}
-                </span>
-              </div>
-              <Bullets items={m.bullets} accent={a} />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Stack */}
-      <div className="mt-6 pt-5 border-t border-slate-800/80">
-        <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-3">Stack</p>
-        <div className="flex flex-wrap gap-2">
-          {job.stack.map((tech) => (
-            <span key={tech} className={`rounded-full border px-3 py-1 font-mono text-xs ${a.chip}`}>
-              {tech}
+        <div className="mb-3 flex flex-wrap items-center gap-3 font-mono text-sm text-ink-muted">
+          <span>{job.period}</span>
+          {job.current && (
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              <PulseDot /> Current
             </span>
-          ))}
+          )}
         </div>
+        <h3 className="max-w-[19ch] font-display text-[1.9rem] sm:text-[clamp(1.9rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
+          {job.role}
+        </h3>
+        <p className="mt-3 text-lg font-semibold">
+          {job.company}
+          {job.product && <span className="font-medium text-ink-muted"> · {job.product}</span>}
+        </p>
+        <p className="mt-1 text-sm text-ink-muted">{job.location}</p>
+        {job.context && <p className="mt-6 max-w-[44ch] text-ink-muted">{job.context}</p>}
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {job.stack.map((tech) => (
+            <li key={tech} className="rounded-full border border-ink/15 px-2.5 py-0.5 font-mono text-xs text-ink-muted">
+              {tech}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  );
 
-  if (job.current) {
-    return (
-      <div className="rounded-2xl p-px bg-gradient-to-r from-emerald-400/60 via-cyan-500/30 to-indigo-500/60 bg-[length:200%_200%] animate-gradient-x shadow-2xl shadow-emerald-500/10">
-        <div className="spotlight rounded-[15px] bg-slate-950/95 backdrop-blur-xl">{body}</div>
+      {/* Contribution column */}
+      <div className="pt-1">
+        <h4 className="max-w-[28ch] font-display text-[1.6rem] sm:text-3xl font-semibold leading-[1.15] tracking-[-0.03em]">
+          {job.headline}
+        </h4>
+
+        {job.flow && (
+          <div className="mt-8 rounded-xl bg-ink p-5 text-cream">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mist">Data flow</p>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
+              {job.flow.map((step, i, all) => (
+                <Fragment key={step}>
+                  <span className="rounded-md border border-white/15 bg-ink-soft px-2.5 py-1 font-mono text-xs sm:text-[13px]">
+                    {step}
+                  </span>
+                  {i < all.length - 1 && (
+                    <span aria-hidden="true" className="text-accent">
+                      →
+                    </span>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3">
+          {job.highlights.map((h) => (
+            <div key={h.label} className="border-l-2 border-accent pl-4">
+              <dt className="sr-only">{h.label}</dt>
+              <dd className="font-display text-3xl font-semibold tracking-[-0.03em]">{h.value}</dd>
+              <dd className="mt-1 text-sm leading-snug text-ink-muted">{h.label}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <details open={job.current} className="group/details mt-8 rounded-xl bg-paper-deep px-5 py-4 sm:px-6">
+          <summary className="flex min-h-[44px] cursor-pointer items-center justify-between gap-6 text-[15px] font-semibold hover:underline hover:underline-offset-4">
+            Engineering contributions
+            <DisclosureIcon />
+          </summary>
+          <div className="details-body pb-3 pt-4">
+            {job.bullets && <Bullets items={job.bullets} />}
+            {job.missions && (
+              <div className="grid gap-8">
+                {job.missions.map((m) => (
+                  <div key={m.client}>
+                    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 pb-2">
+                      <h5 className="font-display text-xl font-semibold tracking-tight">
+                        <span className="mr-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent-deep">
+                          Client
+                        </span>
+                        {m.client}
+                      </h5>
+                      <span className="font-mono text-xs text-ink-muted">{m.duration}</span>
+                    </div>
+                    <Bullets items={m.bullets} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </details>
       </div>
-    );
-  }
-  return <div className="glass-card spotlight rounded-2xl">{body}</div>;
+    </article>
+  );
 }
 
 const ExperienceSection = () => (
-  <section id="experience" className="py-24 relative">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        icon={Briefcase}
-        eyebrow="Career track"
-        title="Work"
-        highlight="Experience"
-        subtitle="From proptech to fashion retail: pipelines, models and AI agents that run in production and feed real decisions."
+  <section id="experience" className="py-24 sm:py-32">
+    <div className="wrap">
+      <SectionHeading
+        index="01"
+        label="Experience"
+        title="Professional experience"
+        intro="From proptech to fashion retail: pipelines, models and AI agents running in production and feeding real decisions."
       />
-
-      <div className="relative">
-        {/* Timeline rail */}
-        <div className="absolute left-3 sm:left-5 top-3 bottom-3 w-px bg-gradient-to-b from-emerald-400/70 via-slate-700 to-transparent" />
-
-        <div className="space-y-10">
-          {jobs.map((job) => {
-            const a = accents[job.accent];
-            return (
-              <Reveal key={job.company} className="relative pl-10 sm:pl-14">
-                <div
-                  className={`absolute left-3 sm:left-5 top-9 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-950 border-2 ${a.node} shadow-lg grid place-items-center`}
-                >
-                  {job.current && <span className="absolute inset-0 rounded-full bg-emerald-400/60 animate-ping" />}
-                  <span className={`w-1.5 h-1.5 rounded-full ${a.dot}`} />
-                </div>
-                <JobCard job={job} />
-              </Reveal>
-            );
-          })}
-        </div>
+      <div className="border-b border-ink/15">
+        {jobs.map((job) => (
+          <Reveal key={job.company}>
+            <JobEntry job={job} />
+          </Reveal>
+        ))}
       </div>
     </div>
   </section>

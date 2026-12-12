@@ -5,102 +5,105 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
+    scrollbar-gutter: stable;
   }
 
   body {
-    @apply bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950;
-    background-image:
-      radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-      radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
-    background-attachment: fixed;
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  ::selection {
+    background: #14233b;
+    color: #f7f4ec;
   }
-  ::-webkit-scrollbar-track {
-    background: #020617;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
     border-radius: 4px;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-@layer utilities {
-  .glass-card {
-    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 hover:border-slate-700/80 transition-all duration-300 shadow-xl shadow-black/20;
-  }
-  .glass-nav {
-    @apply bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80;
-  }
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400;
-  }
-  .text-gradient-purple {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-7 lg:px-8;
   }
 
-  /* Faint engineering grid that fades out towards the edges */
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-    background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-3 rounded-lg px-6 text-[15px] font-bold transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-px;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-cream;
+  }
+  .btn-outline {
+    @apply btn border-[1.5px] border-ink text-ink;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-ink;
+  }
+  .btn-outline-light {
+    @apply btn border-[1.5px] border-cream/70 text-cream hover:border-cream;
   }
 
-  /* Fade the tech marquee in and out at both edges */
-  .marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  /* Arrow that nudges on hover; put on an aria-hidden span inside a .group link */
+  .nudge {
+    @apply inline-block transition-transform duration-150 group-hover:translate-x-1;
+  }
+
+  .link-underline {
+    @apply underline decoration-1 underline-offset-[6px] hover:decoration-2;
   }
 }
 
-/* Cursor-following glow on cards (position set from App via --mx / --my) */
-.spotlight {
-  position: relative;
+/* Highlighter stroke behind key numbers */
+.mark-hl {
+  background-image: linear-gradient(transparent 60%, rgba(240, 168, 60, 0.42) 60%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.1em;
 }
-.spotlight::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    480px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(34, 211, 238, 0.08),
-    transparent 40%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.spotlight:hover::after {
-  opacity: 1;
+
+/* Dotted texture for dark panels */
+.dots-dark {
+  background-image: radial-gradient(rgba(247, 244, 236, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 /* Scroll-reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(14px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
+details[open] > .details-body {
+  animation: arrive 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 section {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,7 +118,7 @@ section {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

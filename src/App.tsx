@@ -2,7 +2,7 @@ import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import ExperienceSection from './ExperienceSection';
 import ProjectsSection from './ProjectsSection';
-import { CountUp, PulseDot, Reveal, SectionHeading } from './components/ui';
+import { CountUp, Reveal, SectionHeading } from './components/ui';
 
 import awsLogo from './images/AWS.png';
 import profile from './images/profile.png';
@@ -245,10 +245,6 @@ function App() {
         {/* HERO */}
         <section id="home" className="wrap grid gap-x-20 gap-y-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.3fr_0.9fr] lg:pb-24 lg:pt-20">
           <div className="flex flex-col">
-            <p className="mb-8 inline-flex w-fit animate-arrive items-center gap-2.5 rounded-full bg-paper-deep px-3.5 py-1.5 text-sm font-semibold">
-              <PulseDot /> Available immediately
-            </p>
-
             <h1 className="font-display text-[clamp(4rem,16vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.06em] lg:text-[clamp(6rem,9.6vw,9rem)]">
               <span className="block animate-arrive">Mohamed</span>
               <span className="block animate-arrive pl-[0.5em] [animation-delay:70ms]">
@@ -456,8 +452,8 @@ function App() {
                 Let's build something reliable<span className="text-accent">.</span>
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
-                Open to Data Engineer, Analytics Engineer and Data & AI Engineer roles. Available immediately, mobile across
-                France and Europe.
+                Open to Data Engineer, Analytics Engineer and Data & AI Engineer roles, mobile across France and
+                Europe.
               </p>
             </Reveal>
 

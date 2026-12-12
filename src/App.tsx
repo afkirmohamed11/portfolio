@@ -1,31 +1,30 @@
 import {
+  ArrowUp,
+  ArrowUpRight,
   Award,
-  Briefcase,
+  BarChart3,
+  Bot,
+  BrainCircuit,
+  Check,
+  ChevronRight,
+  Cloud,
+  Code2,
+  Copy,
   Database,
   Github,
   GraduationCap,
+  Layers,
   Linkedin,
   Mail,
-  User,
-  Download,
-  ExternalLink,
-  Sparkles,
-  ChevronRight,
-  Check,
-  Copy,
   MapPin,
-  Calendar,
-  Cloud,
-  Cpu,
-  Layers,
-  Terminal,
-  ArrowUpRight,
-  CheckCircle2,
-  Code2,
-  Server
+  Send,
+  Workflow,
+  type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import ExperienceSection from './ExperienceSection';
 import ProjectsSection from './ProjectsSection';
+import { CountUp, PulseDot, Reveal, SectionHeader, Typewriter } from './components/ui';
 
 // Import images
 import dataScience365Logo from './images/365DataScience.png';
@@ -35,13 +34,188 @@ import ibmLogo from './images/IBM.png';
 import talendLogo from './images/Talend.png';
 import profile from './images/profile.png';
 
+const EMAIL = 'mohamedafkir078@gmail.com';
+const GITHUB = 'https://github.com/afkirmohamed11';
+const LINKEDIN = 'https://www.linkedin.com/in/mohamed-afkir-1bbb9729a';
+
+const ROLES = ['Data Engineer', 'Analytics Engineer', 'Data & AI Engineer'] as const;
+
+const navItems = [
+  { href: '#about', text: 'About' },
+  { href: '#experience', text: 'Experience' },
+  { href: '#projects', text: 'Projects' },
+  { href: '#skills', text: 'Skills' },
+  { href: '#education', text: 'Education' },
+  { href: '#certifications', text: 'Certifications' },
+  { href: '#contact', text: 'Contact' },
+];
+
+const marqueeStack = [
+  'Python', 'SQL', 'dbt', 'BigQuery', 'PostgreSQL', 'Airflow', 'Kestra', 'Kafka', 'Spark',
+  'LightGBM', 'LangGraph', 'Gemini', 'FastAPI', 'Docker', 'Terraform', 'GitHub Actions',
+  'AWS', 'GCP', 'Azure', 'Looker Studio', 'Power BI', 'Snowflake',
+];
+
+const impactStats = [
+  { end: 800, suffix: '+', label: 'stores analysed', context: 'Google Maps reviews · IKKS' },
+  { end: 60, prefix: '−', suffix: '%', label: 'BigQuery processing time', context: 'partitioning & clustering' },
+  { end: 8, label: 'scrapers in production', context: 'daily incremental pipeline' },
+  { end: 4, label: 'ML models trained daily', context: 'LightGBM price estimators' },
+];
+
+const skillColors = {
+  cyan: { icon: 'text-cyan-400', chip: 'bg-cyan-950/40 border-cyan-500/25 text-cyan-300' },
+  pink: { icon: 'text-pink-400', chip: 'bg-pink-950/40 border-pink-500/25 text-pink-300' },
+  amber: { icon: 'text-amber-400', chip: 'bg-amber-950/40 border-amber-500/25 text-amber-300' },
+  sky: { icon: 'text-sky-400', chip: 'bg-sky-950/40 border-sky-500/25 text-sky-300' },
+  blue: { icon: 'text-blue-400', chip: 'bg-blue-950/40 border-blue-500/25 text-blue-300' },
+  emerald: { icon: 'text-emerald-400', chip: 'bg-emerald-950/40 border-emerald-500/25 text-emerald-300' },
+  purple: { icon: 'text-purple-400', chip: 'bg-purple-950/40 border-purple-500/25 text-purple-300' },
+  indigo: { icon: 'text-indigo-400', chip: 'bg-indigo-950/40 border-indigo-500/25 text-indigo-300' },
+};
+
+const skillGroups: { title: string; icon: LucideIcon; color: keyof typeof skillColors; items: string[] }[] = [
+  {
+    title: 'Data Engineering',
+    icon: Workflow,
+    color: 'cyan',
+    items: ['SQL', 'dbt', 'Airflow', 'Kestra', 'Mage AI', 'Airbyte', 'Spark', 'Kafka', 'Hadoop', 'Snowflake', 'Talend', 'Medallion'],
+  },
+  {
+    title: 'AI & Machine Learning',
+    icon: BrainCircuit,
+    color: 'pink',
+    items: ['LightGBM', 'scikit-learn', 'BigQuery ML', 'LangGraph', 'LangChain', 'Gemini', 'Azure OpenAI', 'RAG', 'AI Agents', 'Langfuse'],
+  },
+  {
+    title: 'Amazon Web Services',
+    icon: Cloud,
+    color: 'amber',
+    items: ['S3', 'Glue', 'Redshift', 'Lambda', 'Athena', 'IAM', 'EC2', 'RDS', 'SES'],
+  },
+  {
+    title: 'Google Cloud',
+    icon: Cloud,
+    color: 'sky',
+    items: ['BigQuery', 'Looker Studio', 'Dataflow', 'Pub/Sub', 'Cloud Storage', 'Compute Engine', 'Dataproc', 'Cloud Functions', 'Cloud Run'],
+  },
+  {
+    title: 'Microsoft Azure',
+    icon: Cloud,
+    color: 'blue',
+    items: ['Azure Functions', 'Blob Storage', 'Azure OpenAI', 'PostgreSQL'],
+  },
+  {
+    title: 'Databases',
+    icon: Database,
+    color: 'emerald',
+    items: ['PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'Cassandra', 'PL/SQL'],
+  },
+  {
+    title: 'Languages, APIs & DevOps',
+    icon: Code2,
+    color: 'purple',
+    items: ['Python', 'Java', 'SQL', 'FastAPI', 'Docker', 'Terraform', 'GitHub Actions', 'Git', 'GitLab'],
+  },
+  {
+    title: 'BI & Analytics',
+    icon: BarChart3,
+    color: 'indigo',
+    items: ['Looker Studio', 'Power BI', 'DAX', 'Dataiku', 'KPI design', 'FinOps'],
+  },
+];
+
+const education = [
+  {
+    period: '2025 – 2026',
+    degree: "Master's in Data Science",
+    school: 'Université Claude Bernard Lyon 1',
+    description: 'Machine learning, statistical modelling, big data processing and enterprise data architecture.',
+    place: 'Lyon, France',
+    badge: 'Master 2',
+    accent: { border: 'border-t-cyan-400', text: 'text-cyan-400' },
+  },
+  {
+    period: '2022 – 2025',
+    degree: 'Engineering Degree in Data Engineering',
+    school: 'ENSA Al Hoceima',
+    description: 'Distributed systems, databases, cloud computing, algorithms and software development.',
+    place: 'Al Hoceima, Morocco',
+    badge: 'State Engineer',
+    accent: { border: 'border-t-sky-400', text: 'text-sky-400' },
+  },
+  {
+    period: '2020 – 2022',
+    degree: 'Integrated Preparatory Cycle',
+    school: 'ENSA Al Hoceima',
+    description: 'Intensive foundation in mathematics, physics, computer science and engineering principles.',
+    place: 'Al Hoceima, Morocco',
+    badge: 'Prep',
+    accent: { border: 'border-t-indigo-400', text: 'text-indigo-400' },
+  },
+];
+
+const certifications = [
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    logo: awsLogo,
+    href: 'https://www.credly.com/badges/de5100d5-958e-49ca-982a-9d4f4ac4c24a/public_url',
+    cta: 'Verify badge',
+    hover: 'hover:border-amber-500/50',
+  },
+  {
+    title: 'IBM Data Engineering Professional',
+    issuer: 'IBM',
+    logo: ibmLogo,
+    href: 'https://www.coursera.org/account/accomplishments/professional-cert/R3VCTZT4H887',
+    cta: 'Verify certificate',
+    hover: 'hover:border-sky-500/50',
+  },
+  {
+    title: 'Agile Project Management',
+    issuer: 'Google',
+    logo: googleLogo,
+    href: 'https://www.coursera.org/account/accomplishments/verify/VU8WWTRDJQJN',
+    cta: 'Verify certificate',
+    hover: 'hover:border-indigo-500/50',
+  },
+  {
+    title: 'NoSQL, Big Data & Spark',
+    issuer: 'IBM Specialization',
+    logo: ibmLogo,
+    href: 'https://www.coursera.org/account/accomplishments/specialization/3BSMCBVP2D75',
+    cta: 'Verify certificate',
+    hover: 'hover:border-emerald-500/50',
+  },
+  {
+    title: 'Advanced SQL for Data Engineering',
+    issuer: '365 Data Science',
+    logo: dataScience365Logo,
+    href: 'https://learn.365datascience.com/certificates/CC-A4B7A0EC0F/',
+    cta: 'Verify certificate',
+    hover: 'hover:border-purple-500/50',
+  },
+  {
+    title: 'Talend Data Integration Prep',
+    issuer: 'Talend',
+    logo: talendLogo,
+    href: 'https://www.coursera.org/account/accomplishments/verify/D8AXDXHLPJ4L',
+    cta: 'Verify certificate',
+    hover: 'hover:border-rose-500/50',
+  },
+];
+
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
+  // Close the mobile menu on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -54,64 +228,72 @@ function App() {
         setIsMobileMenuOpen(false);
       }
     }
-
     document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isMobileMenuOpen]);
 
+  // Scroll progress bar, compact navbar and active nav item
   useEffect(() => {
+    const sections = navItems.map((item) => item.href.slice(1));
     const handleScroll = () => {
-      const sections = ['about', 'experience', 'education', 'skills', 'projects', 'certifications', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      }
+      setScrolled(window.scrollY > 16);
 
+      const scrollPosition = window.scrollY + 200;
       for (const section of sections) {
         const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
+        if (el && scrollPosition >= el.offsetTop && scrollPosition < el.offsetTop + el.offsetHeight) {
+          setActiveSection(section);
+          break;
         }
       }
     };
-
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
+  // Feed the cursor position to .spotlight cards
+  useEffect(() => {
+    const handleMove = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.('.spotlight') as HTMLElement | null;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    };
+    document.addEventListener('pointermove', handleMove, { passive: true });
+    return () => document.removeEventListener('pointermove', handleMove);
+  }, []);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('mohamedafkir078@gmail.com');
+    navigator.clipboard?.writeText(EMAIL);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  const navItems = [
-    { href: "#about", text: "About" },
-    { href: "#experience", text: "Experience" },
-    { href: "#education", text: "Education" },
-    { href: "#skills", text: "Skills" },
-    { href: "#projects", text: "Projects" },
-    { href: "#certifications", text: "Certifications" },
-    { href: "#contact", text: "Contact" }
-  ];
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
+      {/* Scroll progress */}
+      <div
+        ref={progressRef}
+        className="fixed top-0 left-0 right-0 h-0.5 z-[60] origin-left scale-x-0 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500"
+      />
+
       {/* Fixed Glass Navbar */}
-      <nav className="fixed top-0 left-0 w-full glass-nav z-50 transition-all duration-300">
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          scrolled ? 'glass-nav shadow-lg shadow-black/30' : 'bg-transparent border-b border-transparent'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className={`flex justify-between items-center transition-all duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
             {/* Brand Logo */}
             <a href="#about" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-cyan-500/20 group-hover:rotate-6 group-hover:scale-105 transition-transform duration-300">
                 MA
               </div>
               <span className="text-xl font-bold tracking-tight text-slate-100 group-hover:text-cyan-400 transition-colors">
@@ -122,16 +304,15 @@ function App() {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-1 border border-slate-800/60 bg-slate-900/60 p-1.5 rounded-full backdrop-blur-md">
               {navItems.map((item) => {
-                const sectionId = item.href.replace('#', '');
-                const isActive = activeSection === sectionId;
+                const isActive = activeSection === item.href.slice(1);
                 return (
                   <a
                     key={item.href}
                     href={item.href}
                     className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                       isActive
-                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-semibold shadow-md shadow-cyan-500/20"
-                        : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/50"
+                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-semibold shadow-md shadow-cyan-500/20'
+                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50'
                     }`}
                   >
                     {item.text}
@@ -143,16 +324,17 @@ function App() {
             {/* Mobile menu button */}
             <button
               ref={buttonRef}
-              onClick={toggleMobileMenu}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-100 focus:outline-none"
-              aria-label="Toggle Navigation"
+              aria-label="Toggle navigation"
+              aria-expanded={isMobileMenuOpen}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                  d={isMobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
                 />
               </svg>
             </button>
@@ -161,13 +343,17 @@ function App() {
 
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div ref={menuRef} className="lg:hidden bg-slate-900/95 border-b border-slate-800 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2">
+          <div ref={menuRef} className="lg:hidden bg-slate-900/95 border-b border-slate-800 backdrop-blur-xl px-4 pt-3 pb-6 space-y-1">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors"
+                className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                  activeSection === item.href.slice(1)
+                    ? 'text-cyan-400 bg-slate-800/60'
+                    : 'text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60'
+                }`}
               >
                 {item.text}
               </a>
@@ -178,808 +364,359 @@ function App() {
 
       {/* HERO SECTION */}
       <section id="about" className="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
-        {/* Ambient Glow Orbs */}
-        <div className="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-        <div className="absolute top-40 right-1/4 w-96 h-96 bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div className="absolute inset-0 bg-grid pointer-events-none" />
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-40 right-1/4 w-96 h-96 bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col items-start">
-          
-
-              {/* Main Name & Title */}
-              <h1 className="text-4xl sm:text-6xl lg:text-6xl font-extrabold text-slate-100 tracking-tight leading-none mb-4">
-                Hi, I'm <span className="text-gradient">Mohamed Afkir</span>
-              </h1>
-              <p className="text-xl sm:text-2xl font-semibold text-cyan-400 mb-6 flex items-center gap-2">
-                <Cloud className="w-6 h-6 text-sky-400 inline" />
-                Data & AI Engineer
-              </p>
-
-              {/* Bio Summary */}
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-                Data Analytics Engineer and AI Engineer. Specializing in building scalable, production-grade ELT/ETL pipelines across <strong className="text-slate-100 font-semibold">AWS, GCP, and Azure</strong> environments, Medallion data architectures, and AI integrations (RAG, LLMs, AI Agents).
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-4 mb-10 w-full sm:w-auto">
+              <Reveal>
                 <a
-                  href="#projects"
-                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-slate-950 font-bold text-base hover:brightness-110 transition-all duration-300 shadow-xl shadow-cyan-500/20 group"
+                  href="#contact"
+                  className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs sm:text-sm font-medium hover:bg-emerald-500/15 transition-colors"
                 >
-                  Explore Projects
-                  <ChevronRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  <PulseDot />
+                  Available immediately · France & Europe
+                  <ChevronRight className="w-4 h-4" />
                 </a>
-              </div>
+              </Reveal>
 
-              {/* Social Links */}
-              <div className="flex items-center space-x-6 text-slate-400 pt-2 border-t border-slate-900 w-full">
-                <span className="text-xs uppercase tracking-wider font-mono text-slate-500">Connect:</span>
-                <a
-                  href="https://github.com/afkirmohamed11"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-cyan-400 transition-colors flex items-center gap-1 text-sm"
-                >
-                  <Github className="w-5 h-5" /> GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/mohamed-afkir-1bbb9729a"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-cyan-400 transition-colors flex items-center gap-1 text-sm"
-                >
-                  <Linkedin className="w-5 h-5" /> LinkedIn
-                </a>
-                <a
-                  href="mailto:mohamedafkir078@gmail.com"
-                  className="hover:text-cyan-400 transition-colors flex items-center gap-1 text-sm"
-                >
-                  <Mail className="w-5 h-5" /> Email
-                </a>
-              </div>
+              <Reveal delay={80}>
+                <h1 className="text-5xl sm:text-7xl font-extrabold text-slate-100 tracking-tight leading-[1.02]">
+                  Mohamed{' '}
+                  <span className="text-gradient bg-[length:200%_auto] animate-gradient-x">Afkir</span>
+                </h1>
+              </Reveal>
+
+              <Reveal delay={160}>
+                <p className="mt-5 h-9 sm:h-11 text-2xl sm:text-4xl font-semibold font-mono text-slate-200">
+                  <span className="text-cyan-400">&gt;</span> <Typewriter words={ROLES} />
+                </p>
+              </Reveal>
+
+              <Reveal delay={240}>
+                <p className="mt-7 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                  I build <strong className="text-slate-100 font-semibold">robust data pipelines</strong>, model data and
+                  ship <strong className="text-slate-100 font-semibold">data & AI products</strong> that turn raw data into
+                  reliable decisions: from scrapers and Medallion pipelines to ML models, AI agents and decision dashboards,
+                  across <strong className="text-slate-100 font-semibold">AWS, GCP and Azure</strong>.
+                </p>
+              </Reveal>
+
+              <Reveal delay={320}>
+                <div className="flex flex-wrap gap-4 mt-9 mb-10">
+                  <a
+                    href="#experience"
+                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-slate-950 font-bold text-base hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 shadow-xl shadow-cyan-500/20 group"
+                  >
+                    See my work
+                    <ChevronRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 font-semibold text-base hover:border-cyan-500/50 hover:text-cyan-300 hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-md"
+                  >
+                    <Send className="w-4 h-4 mr-2" />
+                    Get in touch
+                  </a>
+                </div>
+              </Reveal>
+
+              <Reveal delay={400} className="w-full">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-slate-400 pt-5 border-t border-slate-800/80 w-full">
+                  <span className="text-xs uppercase tracking-[0.2em] font-mono text-slate-500">Connect</span>
+                  <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm">
+                    <Github className="w-5 h-5" /> GitHub
+                  </a>
+                  <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm">
+                    <Linkedin className="w-5 h-5" /> LinkedIn
+                  </a>
+                  <a href={`mailto:${EMAIL}`} className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm">
+                    <Mail className="w-5 h-5" /> Email
+                  </a>
+                  <span className="flex items-center gap-1.5 text-sm text-slate-500">
+                    <MapPin className="w-4 h-4" /> Mobile · France, Europe
+                  </span>
+                </div>
+              </Reveal>
             </div>
 
             {/* Right Profile Card */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative group">
-                {/* Glowing Aura Ring */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 rounded-3xl blur-xl opacity-40 group-hover:opacity-75 transition duration-500"></div>
-                
-                <div className="relative glass-card p-4 rounded-3xl max-w-sm overflow-hidden border border-slate-800">
-                  <div className="relative overflow-hidden rounded-2xl bg-slate-950 mb-6">
-                    <img
-                      src={profile}
-                      alt="Mohamed Afkir"
-                      className="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <Reveal delay={200} className="w-full max-w-sm">
+                <div className="relative group">
+                  <div className="absolute -inset-1 bg-gradient-to-tr from-cyan-500 via-sky-500 to-indigo-600 rounded-[2rem] blur-2xl opacity-40 group-hover:opacity-70 transition duration-700" />
+
+                  <div className="relative glass-card p-3 rounded-[1.75rem]">
+                    <div className="relative overflow-hidden rounded-2xl bg-slate-950">
+                      <img
+                        src={profile}
+                        alt="Mohamed Afkir"
+                        className="w-full h-[22rem] sm:h-[26rem] object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/70 p-3 backdrop-blur-md">
+                        <PulseDot />
+                        <div className="min-w-0">
+                          <p className="text-[10px] uppercase tracking-[0.2em] font-mono text-slate-400">Currently</p>
+                          <p className="text-sm font-semibold text-slate-100 truncate">Data & AI Engineer @ SuperLaab</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 mt-3 text-center">
+                      <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80">
+                        <p className="text-xl font-bold text-gradient">Multi-Cloud</p>
+                        <p className="text-xs text-slate-400 font-medium">AWS · GCP · Azure</p>
+                      </div>
+                      <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80">
+                        <p className="text-xl font-bold text-gradient-purple">AWS</p>
+                        <p className="text-xs text-slate-400 font-medium">Certified Cloud Practitioner</p>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Highlight Metrics */}
-                  <div className="grid grid-cols-2 gap-3 text-center">
-                    <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80">
-                      <p className="text-2xl font-bold text-gradient">Multi-Cloud</p>
-                      <p className="text-xs text-slate-400 font-medium">AWS • GCP • Azure</p>
-                    </div>
-                    <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80">
-                      <p className="text-2xl font-bold text-gradient-purple">AWS</p>
-                      <p className="text-xs text-slate-400 font-medium">Certified Cloud Prac.</p>
-                    </div>
+                  {/* Floating tech chips */}
+                  <div className="hidden sm:flex absolute -left-12 top-12 items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 font-mono text-xs text-slate-200 shadow-xl backdrop-blur-md animate-float">
+                    <Layers className="w-4 h-4 text-cyan-400" /> dbt · BigQuery
+                  </div>
+                  <div className="hidden sm:flex absolute -right-10 top-1/2 items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 font-mono text-xs text-slate-200 shadow-xl backdrop-blur-md animate-float [animation-delay:2s]">
+                    <Bot className="w-4 h-4 text-pink-400" /> LangGraph · Gemini
                   </div>
                 </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* CORE SKILLS HIGHLIGHT STRIP */}
-      <section className="py-8 bg-slate-900/40 border-y border-slate-800/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="flex items-center justify-center space-x-3 text-slate-300">
-              <Cloud className="w-5 h-5 text-cyan-400" />
-              <span className="font-mono text-sm sm:text-base font-medium">AWS & GCP Data Stacks</span>
-            </div>
-            <div className="flex items-center justify-center space-x-3 text-slate-300">
-              <Layers className="w-5 h-5 text-sky-400" />
-              <span className="font-mono text-sm sm:text-base font-medium">Medallion & ELT Architecture</span>
-            </div>
-            <div className="flex items-center justify-center space-x-3 text-slate-300">
-              <Terminal className="w-5 h-5 text-indigo-400" />
-              <span className="font-mono text-sm sm:text-base font-medium">Airflow • dbt • Kestra • Kafka</span>
-            </div>
-            <div className="flex items-center justify-center space-x-3 text-slate-300">
-              <Cpu className="w-5 h-5 text-purple-400" />
-              <span className="font-mono text-sm sm:text-base font-medium">RAG Pipelines & LLM Apps</span>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* EXPERIENCE SECTION */}
-      <section id="experience" className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-3 mb-3">
-            <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-xl text-cyan-400">
-              <Briefcase className="w-6 h-6" />
-            </div>
-            <span className="text-cyan-400 font-mono text-sm tracking-wider uppercase">Career Track</span>
+      {/* TECH MARQUEE */}
+      <section aria-label="Tech stack" className="py-6 bg-slate-900/40 border-y border-slate-800/80 backdrop-blur-md overflow-hidden">
+        <div className="marquee-mask">
+          <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+            {[...marqueeStack, ...marqueeStack].map((tech, i) => (
+              <span
+                key={`${tech}-${i}`}
+                aria-hidden={i >= marqueeStack.length}
+                className="mx-6 flex items-center gap-3 whitespace-nowrap font-mono text-sm sm:text-base text-slate-400 hover:text-cyan-300 transition-colors"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400/70" />
+                {tech}
+              </span>
+            ))}
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12">
-            Work <span className="text-gradient">Experience</span>
-          </h2>
+        </div>
+      </section>
 
-          {/* Timeline Wrapper */}
-          <div className="relative border-l-2 border-slate-800 ml-4 sm:ml-6 space-y-12">
-            
-            {/* Experience Item 1 */}
-            <div className="relative pl-8 sm:pl-10 group">
-              {/* Timeline Node Icon */}
-              <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-slate-950 border-2 border-cyan-400 flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform">
-                <div className="w-2.5 h-2.5 rounded-full bg-cyan-400"></div>
+      {/* IMPACT NUMBERS */}
+      <section aria-label="Impact" className="pt-20 pb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {impactStats.map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 90} className="h-full">
+              <div className="glass-card spotlight h-full rounded-2xl p-5 sm:p-6">
+                <p className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gradient">
+                  <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
+                </p>
+                <p className="mt-2 text-sm sm:text-base font-semibold text-slate-200">{stat.label}</p>
+                <p className="mt-1 text-xs font-mono text-slate-500">{stat.context}</p>
               </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-              <div className="glass-card p-6 sm:p-8 rounded-2xl">
-                <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-2">
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
-                      Data Analytics Engineer
-                    </h3>
-                    <p className="text-lg font-semibold text-cyan-400">YURI & NEIL</p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3 text-slate-400 text-sm font-mono">
-                    <span className="flex items-center gap-1 bg-slate-800/80 px-3 py-1 rounded-md border border-slate-700">
-                      <MapPin className="w-3.5 h-3.5 text-cyan-400" /> Paris, France
-                    </span>
-                    <span className="flex items-center gap-1 bg-slate-800/80 px-3 py-1 rounded-md border border-slate-700">
-                      <Calendar className="w-3.5 h-3.5 text-cyan-400" /> Févr. – Août 2026
-                    </span>
-                  </div>
-                </div>
+      <ExperienceSection />
 
-                <div className="space-y-6 mb-6">
-                  {/* Mission 1: IKKS */}
-                  <div className="bg-slate-900/50 border border-slate-800/90 rounded-xl p-5 sm:p-6 transition-all hover:border-cyan-500/30">
-                    <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-slate-800 gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                          Mission
-                        </span>
-                        <h4 className="text-lg font-bold text-slate-100 tracking-wide">
-                          IKKS
-                        </h4>
-                      </div>
-                      <span className="text-xs font-mono text-cyan-400 bg-slate-800/90 px-3 py-1 rounded-full border border-slate-700">
-                        3 mois
-                      </span>
+      <ProjectsSection />
+
+      {/* SKILLS SECTION */}
+      <section id="skills" className="py-24 bg-slate-900/30 border-y border-slate-800/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            icon={Database}
+            eyebrow="Technical matrix"
+            title="Skills &"
+            highlight="Technologies"
+            subtitle="The Modern Data Stack end to end: ingestion, transformation, orchestration, ML, AI agents and BI, on three clouds."
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {skillGroups.map((group, i) => {
+              const c = skillColors[group.color];
+              const Icon = group.icon;
+              return (
+                <Reveal key={group.title} delay={(i % 4) * 80} className="h-full">
+                  <div className="glass-card spotlight h-full rounded-2xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Icon className={`w-6 h-6 ${c.icon}`} />
+                      <h3 className="text-lg font-bold text-slate-100">{group.title}</h3>
                     </div>
-
-                    <ul className="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Conception et industrialisation de pipelines ETL ventes/e-commerce sous <strong className="text-slate-100">dbt</strong> (<strong className="text-slate-100">architecture Medallion</strong>), orchestrés avec <strong className="text-slate-100">Kestra</strong>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <span key={item} className={`px-2.5 py-1 rounded-lg border text-xs font-mono ${c.chip}`}>
+                          {item}
                         </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Conception et développement d'un pipeline d'analyse des avis clients <strong className="text-slate-100">Google Maps</strong> sur <strong className="text-cyan-400 font-semibold">+800 magasins</strong>, restitué dans un dashboard interactif <strong className="text-slate-100">Looker Studio</strong>
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Développement d’un modèle de segmentation <strong className="text-slate-100">K-means</strong> sur <strong className="text-slate-100">BigQuery ML</strong>, classant les magasins IKKS en <strong className="text-cyan-400 font-semibold">4 clusters</strong> (Premium, Urban, Core, Outlet) pour structurer l’analyse du réseau et suivre la performance des magasins
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Création de dashboards <strong className="text-slate-100">Looker Studio</strong> avancés (ventes, CRM, stock) pour le suivi des KPIs, contribuant à une hausse de <strong className="text-cyan-400 font-semibold">20% du chiffre d'affaires</strong>
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Conception et développement d'un agent conversationnel dans <strong className="text-slate-100">Gemini Enterprise</strong> offrant aux équipes métier un accès en langage naturel à <strong className="text-cyan-400 font-semibold">+25 tables BigQuery</strong> réparties sur <strong className="text-cyan-400 font-semibold">3 domaines métier</strong>
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Optimisation du modèle de données et des requêtes <strong className="text-slate-100">BigQuery</strong> (partitionnement, clustering) : <strong className="text-cyan-400 font-semibold">-30 % de coûts</strong> et <strong className="text-cyan-400 font-semibold">-60 % de temps de traitement</strong>
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Développement d'un dashboard <strong className="text-slate-100">FinOps</strong> pour le suivi des coûts de la plateforme data
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Participation à la gouvernance data et à la définition des KPIs business avec les équipes métier et le directeur Data
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  {/* Mission 2: Mes Demoiselles Paris */}
-                  <div className="bg-slate-900/50 border border-slate-800/90 rounded-xl p-5 sm:p-6 transition-all hover:border-cyan-500/30">
-                    <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-slate-800 gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                          Mission
-                        </span>
-                        <h4 className="text-lg font-bold text-slate-100 tracking-wide">
-                          Mes Demoiselles Paris
-                        </h4>
-                      </div>
-                      <span className="text-xs font-mono text-cyan-400 bg-slate-800/90 px-3 py-1 rounded-full border border-slate-700">
-                        3 mois
-                      </span>
+                      ))}
                     </div>
-
-                    <ul className="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Développement et optimisation d'un pipeline d'ingestion des données ventes/stock issues de <strong className="text-slate-100">Fastmag</strong> avec <strong className="text-slate-100">Mage AI</strong>
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Développement et maintenance de pipelines de transformation <strong className="text-slate-100">dbt</strong> : modèles de données et tests de qualité
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Automatisation des pipelines de transformation avec des workflows <strong className="text-slate-100">Kestra</strong>
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Création de dashboards <strong className="text-slate-100">Looker Studio</strong> dédiés à la performance des magasins (top boutiques par CA, top produits vendus, etc)
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                        <span>
-                          Mise en place de pipelines <strong className="text-slate-100">CI/CD</strong> et d'alertes automatisées <strong className="text-slate-100">Slack/Teams</strong> pour superviser les tests de qualité des données, détecter les anomalies et identifier les pipelines en échec
-                        </span>
-                      </li>
-                    </ul>
                   </div>
-                </div>
-
-                <div className="pt-4 border-t border-slate-800">
-                  <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2.5">
-                    Technologies utilisées :
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {['SQL', 'dbt', 'GCP', 'BigQuery', 'Airbyte', 'Mage AI', 'Looker/Data Studio', 'Kestra', 'Python', 'Git', 'GitHub', 'Cloud Run', 'Jira'].map((tech) => (
-                      <span key={tech} className="px-3 py-1 bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 rounded-full text-xs font-mono">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Experience Item 2 */}
-            <div className="relative pl-8 sm:pl-10 group">
-              <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-slate-950 border-2 border-sky-400 flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-110 transition-transform">
-                <div className="w-2.5 h-2.5 rounded-full bg-sky-400"></div>
-              </div>
-
-              <div className="glass-card p-6 sm:p-8 rounded-2xl">
-                <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100 group-hover:text-sky-400 transition-colors">
-                      Data & AI Engineer Intern
-                    </h3>
-                    <p className="text-lg font-semibold text-sky-400">Wasit</p>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-400 text-sm font-mono">
-                    <span className="flex items-center gap-1 bg-slate-800/80 px-3 py-1 rounded-md border border-slate-700">
-                      <Calendar className="w-3.5 h-3.5 text-sky-400" /> Feb 2025 – Aug 2025
-                    </span>
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-slate-300 text-base leading-relaxed mb-6">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
-                    <span>Contributed to the development of a serverless multi-agent AI system supporting farmers through WhatsApp, achieving an average <strong className="text-cyan-400 font-semibold">4-second response time</strong> per query.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
-                    <span>Built and deployed <strong className="text-cyan-400 font-semibold">3 Azure Functions</strong> to orchestrate components in a scalable, event-driven cloud architecture.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
-                    <span>Integrated a <strong className="text-slate-100">Retrieval-Augmented Generation (RAG)</strong> pipeline drawing on <strong className="text-cyan-400 font-semibold">10+ sources and documents</strong> to deliver context-aware, personalized responses.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
-                    <span>Designed and managed a <strong className="text-slate-100">PostgreSQL</strong> database to enable semantic search and structured tracking of <strong className="text-cyan-400 font-semibold">3+ agricultural projects</strong>.</span>
-                  </li>
-                </ul>
-
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800">
-                  {['Python', 'Azure Functions', 'Azure OpenAI', 'LangChain', 'RAG', 'PostgreSQL', 'pgvector', 'Blob Storage'].map((tech) => (
-                    <span key={tech} className="px-3 py-1 bg-sky-950/60 border border-sky-500/30 text-sky-300 rounded-full text-xs font-mono">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Experience Item 3 */}
-            <div className="relative pl-8 sm:pl-10 group">
-              <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-slate-950 border-2 border-indigo-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-110 transition-transform">
-                <div className="w-2.5 h-2.5 rounded-full bg-indigo-400"></div>
-              </div>
-
-              <div className="glass-card p-6 sm:p-8 rounded-2xl">
-                <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100 group-hover:text-indigo-400 transition-colors">
-                      Data Engineering & Science Intern
-                    </h3>
-                    <p className="text-lg font-semibold text-indigo-400">Shiftbricks</p>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-400 text-sm font-mono">
-                    <span className="flex items-center gap-1 bg-slate-800/80 px-3 py-1 rounded-md border border-slate-700">
-                      <Calendar className="w-3.5 h-3.5 text-indigo-400" /> Jun 2024 – Sept 2024
-                    </span>
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-slate-300 text-base leading-relaxed mb-6">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-indigo-400 flex-shrink-0 mt-0.5" />
-                    <span>Developed an automated data processing pipeline following Medallion architecture (bronze, silver, gold layers) to process <strong className="text-cyan-400 font-semibold">80+ Arabic legal documents</strong>.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-indigo-400 flex-shrink-0 mt-0.5" />
-                    <span>Extracted <strong className="text-cyan-400 font-semibold">15+ fields/metadata per document</strong> using OCR (<strong className="text-slate-100">Tesseract, EasyOCR</strong>) and LLM models (<strong className="text-slate-100">Cohere</strong>), converting content into structured JSON schemas stored in <strong className="text-slate-100">MongoDB</strong>.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-indigo-400 flex-shrink-0 mt-0.5" />
-                    <span>Automated end-to-end workflows using <strong className="text-slate-100">Apache Airflow</strong> incorporating human validation UI steps, containerized with <strong className="text-slate-100">Docker</strong>.</span>
-                  </li>
-                </ul>
-
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800">
-                  {['Apache Airflow', 'Python', 'OCR', 'LLM Models', 'MongoDB', 'Docker', 'FastAPI', 'React'].map((tech) => (
-                    <span key={tech} className="px-3 py-1 bg-indigo-950/60 border border-indigo-500/30 text-indigo-300 rounded-full text-xs font-mono">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* EDUCATION SECTION */}
-      <section id="education" className="py-24 bg-slate-900/30 border-y border-slate-800/60">
+      <section id="education" className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-3 mb-3">
-            <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-xl text-cyan-400">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <span className="text-cyan-400 font-mono text-sm tracking-wider uppercase">Academic Background</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12">
-            Education & <span className="text-gradient">Degrees</span>
-          </h2>
+          <SectionHeader icon={GraduationCap} eyebrow="Academic background" title="Education &" highlight="Degrees" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            {/* Education 1 */}
-            <div className="glass-card p-6 rounded-2xl flex flex-col justify-between border-t-4 border-t-cyan-400">
-              <div>
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest block mb-2">2025 – 2026</span>
-                <h3 className="text-xl font-bold text-slate-100 mb-2">Master 2 in Data Science</h3>
-                <p className="text-slate-300 font-medium mb-4">Claude Bernard Lyon 1 University</p>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  Advanced specialization in machine learning, statistical modeling, big data processing, and enterprise data architecture.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
-                <span>Lyon, France</span>
-                <span className="text-cyan-400 font-semibold">M2 Candidate</span>
-              </div>
-            </div>
-
-            {/* Education 2 */}
-            <div className="glass-card p-6 rounded-2xl flex flex-col justify-between border-t-4 border-t-sky-400">
-              <div>
-                <span className="text-xs font-mono text-sky-400 uppercase tracking-widest block mb-2">2022 – 2025</span>
-                <h3 className="text-xl font-bold text-slate-100 mb-2">Data Engineering Diploma</h3>
-                <p className="text-slate-300 font-medium mb-4">National School of Applied Sciences of Al Hoceima</p>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  Engineering degree focused on distributed systems, databases, cloud computing, algorithms, and software development.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
-                <span>ENSA Al Hoceima</span>
-                <span className="text-sky-400 font-semibold">State Engineer</span>
-              </div>
-            </div>
-
-            {/* Education 3 */}
-            <div className="glass-card p-6 rounded-2xl flex flex-col justify-between border-t-4 border-t-indigo-400">
-              <div>
-                <span className="text-xs font-mono text-indigo-400 uppercase tracking-widest block mb-2">2020 – 2022</span>
-                <h3 className="text-xl font-bold text-slate-100 mb-2">Preparatory Cycle</h3>
-                <p className="text-slate-300 font-medium mb-4">National School of Applied Sciences of Al Hoceima</p>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  Intensive foundation in mathematics, physics, computer science fundamentals, and engineering principles.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
-                <span>ENSA Al Hoceima</span>
-                <span className="text-indigo-400 font-semibold">Integrated Prep</span>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {education.map((edu, i) => (
+              <Reveal key={edu.degree} delay={i * 100} className="h-full">
+                <div className={`glass-card spotlight h-full p-6 rounded-2xl flex flex-col justify-between border-t-4 ${edu.accent.border}`}>
+                  <div>
+                    <span className={`text-xs font-mono uppercase tracking-widest block mb-2 ${edu.accent.text}`}>{edu.period}</span>
+                    <h3 className="text-xl font-bold text-slate-100 mb-2">{edu.degree}</h3>
+                    <p className="text-slate-300 font-medium mb-4">{edu.school}</p>
+                    <p className="text-slate-400 text-sm leading-relaxed">{edu.description}</p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
+                    <span>{edu.place}</span>
+                    <span className={`font-semibold ${edu.accent.text}`}>{edu.badge}</span>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
-
-      {/* SKILLS SECTION */}
-      <section id="skills" className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-3 mb-3">
-            <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-xl text-cyan-400">
-              <Database className="w-6 h-6" />
-            </div>
-            <span className="text-cyan-400 font-mono text-sm tracking-wider uppercase">Technical Matrix</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12">
-            Skills & <span className="text-gradient">Technologies</span>
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            {/* Cloud AWS */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Cloud className="w-6 h-6 text-amber-400" />
-                <h3 className="text-xl font-bold text-slate-100">Amazon Web Services</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['AWS S3', 'AWS Glue', 'AWS Redshift', 'AWS Lambda', 'AWS Athena', 'AWS IAM', 'AWS EC2', 'AWS RDS'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-amber-950/40 border border-amber-500/30 text-amber-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Cloud GCP */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Cloud className="w-6 h-6 text-cyan-400" />
-                <h3 className="text-xl font-bold text-slate-100">Google Cloud (GCP)</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['BigQuery', 'Looker Studio', 'Dataflow', 'Pub/Sub', 'Cloud Storage', 'Compute Engine', 'Dataproc', 'Cloud Functions', 'Kestra'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Cloud Azure */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Cloud className="w-6 h-6 text-sky-400" />
-                <h3 className="text-xl font-bold text-slate-100">Microsoft Azure</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['Azure Functions', 'Blob Storage', 'Azure OpenAI', 'Azure PostgreSQL', 'pgvector'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-sky-950/40 border border-sky-500/30 text-sky-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Big Data & Orchestration */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Server className="w-6 h-6 text-indigo-400" />
-                <h3 className="text-xl font-bold text-slate-100">Orchestration & ETL</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['SQL', 'dbt', 'Apache Airflow', 'Apache Kafka', 'Apache Spark', 'Airbyte', 'Kestra', 'Hadoop', 'Medallion Arch.'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-indigo-950/40 border border-indigo-500/30 text-indigo-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Databases & NoSQL */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Database className="w-6 h-6 text-emerald-400" />
-                <h3 className="text-xl font-bold text-slate-100">Databases & Storage</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['PostgreSQL', 'MySQL', 'MongoDB', 'Cassandra', 'Oracle', 'SQL Server', 'PL-SQL'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Languages & DevOps */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Code2 className="w-6 h-6 text-purple-400" />
-                <h3 className="text-xl font-bold text-slate-100">Languages & DevOps</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['Python', 'Java', 'Docker', 'Terraform', 'Git / GitHub', 'Linux', 'FastAPI'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-purple-950/40 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* AI, Machine Learning & LLMs */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center space-x-3 mb-4">
-                <Cpu className="w-6 h-6 text-pink-400" />
-                <h3 className="text-xl font-bold text-slate-100">AI, Machine Learning & LLMs</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['Machine Learning', 'RAG & LLMs', 'Deep Learning', 'AI Agents', 'NLP', 'Classification & Clustering'].map((s) => (
-                  <span key={s} className="px-3 py-1 bg-pink-950/40 border border-pink-500/30 text-pink-300 rounded-lg text-xs font-mono">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* PROJECTS SECTION (Component) */}
-      <ProjectsSection />
 
       {/* CERTIFICATIONS SECTION */}
       <section id="certifications" className="py-24 bg-slate-900/30 border-y border-slate-800/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-3 mb-3">
-            <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-xl text-cyan-400">
-              <Award className="w-6 h-6" />
-            </div>
-            <span className="text-cyan-400 font-mono text-sm tracking-wider uppercase">Verified Credentials</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-12">
-            Certifications & <span className="text-gradient">Badges</span>
-          </h2>
+          <SectionHeader icon={Award} eyebrow="Verified credentials" title="Certifications &" highlight="Badges" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            {/* AWS Certification */}
-            <div className="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-slate-800 hover:border-amber-500/50 transition-colors">
-              <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                <img src={awsLogo} alt="AWS" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-slate-100 truncate">AWS Certified Cloud Practitioner</h3>
-                <p className="text-xs text-slate-400 mb-2">Amazon Web Services</p>
+            {certifications.map((cert, i) => (
+              <Reveal key={cert.title} delay={(i % 3) * 90} className="h-full">
                 <a
-                  href="https://www.credly.com/badges/de5100d5-958e-49ca-982a-9d4f4ac4c24a/public_url"
+                  href={cert.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300"
+                  className={`glass-card spotlight group h-full p-6 rounded-2xl flex items-center gap-4 hover:-translate-y-1 ${cert.hover}`}
                 >
-                  Verify Badge <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
+                  <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
+                    <img src={cert.logo} alt={cert.issuer} loading="lazy" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-bold text-slate-100 truncate">{cert.title}</h3>
+                    <p className="text-xs text-slate-400 mb-2">{cert.issuer}</p>
+                    <span className="inline-flex items-center text-xs font-semibold text-cyan-400 group-hover:text-cyan-300">
+                      {cert.cta}
+                      <ArrowUpRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </div>
                 </a>
-              </div>
-            </div>
-
-            {/* IBM Data Engineering */}
-            <div className="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-slate-800 hover:border-sky-500/50 transition-colors">
-              <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                <img src={ibmLogo} alt="IBM" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-slate-100 truncate">IBM Data Engineering Professional</h3>
-                <p className="text-xs text-slate-400 mb-2">IBM</p>
-                <a
-                  href="https://www.coursera.org/account/accomplishments/professional-cert/R3VCTZT4H887"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300"
-                >
-                  Verify Certificate <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                </a>
-              </div>
-            </div>
-
-            {/* Google Agile */}
-            <div className="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-slate-800 hover:border-indigo-500/50 transition-colors">
-              <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                <img src={googleLogo} alt="Google" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-slate-100 truncate">Agile Project Management</h3>
-                <p className="text-xs text-slate-400 mb-2">Google</p>
-                <a
-                  href="https://www.coursera.org/account/accomplishments/verify/VU8WWTRDJQJN"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300"
-                >
-                  Verify Certificate <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                </a>
-              </div>
-            </div>
-
-            {/* IBM NoSQL & Big Data */}
-            <div className="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-slate-800 hover:border-emerald-500/50 transition-colors">
-              <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                <img src={ibmLogo} alt="IBM" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-slate-100 truncate">NoSQL, Big Data & Spark</h3>
-                <p className="text-xs text-slate-400 mb-2">IBM Specialization</p>
-                <a
-                  href="https://www.coursera.org/account/accomplishments/specialization/3BSMCBVP2D75"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300"
-                >
-                  Verify Certificate <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                </a>
-              </div>
-            </div>
-
-            {/* 365 Data Science */}
-            <div className="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-slate-800 hover:border-purple-500/50 transition-colors">
-              <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                <img src={dataScience365Logo} alt="365 Data Science" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-slate-100 truncate">Advanced SQL for Data Engineering</h3>
-                <p className="text-xs text-slate-400 mb-2">365 Data Science</p>
-                <a
-                  href="https://learn.365datascience.com/certificates/CC-A4B7A0EC0F/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300"
-                >
-                  Verify Certificate <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                </a>
-              </div>
-            </div>
-
-            {/* Talend */}
-            <div className="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-slate-800 hover:border-rose-500/50 transition-colors">
-              <div className="w-16 h-16 rounded-xl bg-slate-950 p-2.5 border border-slate-800 flex-shrink-0 flex items-center justify-center">
-                <img src={talendLogo} alt="Talend" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-slate-100 truncate">Talend Data Integration Prep</h3>
-                <p className="text-xs text-slate-400 mb-2">Talend</p>
-                <a
-                  href="https://www.coursera.org/account/accomplishments/verify/D8AXDXHLPJ4L"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300"
-                >
-                  Verify Certificate <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                </a>
-              </div>
-            </div>
-
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CONTACT SECTION */}
-      <section id="contact" className="py-24 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-4">
-              <Mail className="w-4 h-4" />
-              <span>Get In Touch</span>
+      <section id="contact" className="py-28 relative overflow-hidden">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-cyan-500/10 blur-[140px] rounded-full pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal>
+            <div className="rounded-3xl p-px bg-gradient-to-r from-cyan-500/60 via-indigo-500/40 to-emerald-400/60 bg-[length:200%_200%] animate-gradient-x shadow-2xl shadow-cyan-500/10">
+              <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-slate-950/95 px-6 py-12 sm:px-14 sm:py-16 text-center">
+                <div className="absolute inset-0 bg-grid pointer-events-none" />
+
+                <div className="relative">
+                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-6 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-sm font-medium">
+                    <PulseDot /> Available immediately
+                  </div>
+                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-100 mb-5">
+                    Let's build your next <span className="text-gradient">data product</span>
+                  </h2>
+                  <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+                    Open to Data Engineer, Analytics Engineer and Data & AI Engineer roles, mobile across France and Europe.
+                    Have a role or a project in mind? I'd love to hear about it.
+                  </p>
+
+                  <p className="text-[11px] uppercase tracking-[0.2em] font-mono text-slate-500 mb-2">Email</p>
+                  <p className="text-lg sm:text-2xl font-mono font-bold text-slate-100 mb-8 break-all">{EMAIL}</p>
+
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-cyan-500/20"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-4 h-4 mr-2" /> Email copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 mr-2" /> Copy email
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:-translate-y-0.5 transition-all duration-300"
+                    >
+                      <Send className="w-4 h-4 mr-2 text-cyan-400" /> Send an email
+                    </a>
+                    <a
+                      href={LINKEDIN}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:-translate-y-0.5 transition-all duration-300"
+                    >
+                      <Linkedin className="w-4 h-4 mr-2 text-cyan-400" /> LinkedIn
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold text-slate-100 mb-4">
-              Let's Build Something <span className="text-gradient">Great Together</span>
-            </h2>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-              I am actively seeking full-time Data Engineering, Data Analytics, or Cloud Data Science roles. Have an opening or interesting project? Feel free to connect!
-            </p>
-          </div>
-
-          <div className="max-w-xl mx-auto glass-card p-8 rounded-3xl text-center border border-slate-800">
-            <div className="inline-flex p-4 rounded-2xl bg-slate-950 border border-slate-800 text-cyan-400 mb-6 shadow-inner">
-              <Mail className="w-8 h-8" />
-            </div>
-
-            <p className="text-xs uppercase tracking-widest font-mono text-slate-400 mb-2">Direct Email Address</p>
-            <p className="text-xl sm:text-2xl font-mono font-bold text-slate-100 mb-6">mohamedafkir078@gmail.com</p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm hover:brightness-110 transition-all duration-300 shadow-lg shadow-cyan-500/20"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-4 h-4 mr-2" /> Email Copied!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 mr-2" /> Copy Email Address
-                  </>
-                )}
-              </button>
-
-              <a
-                href="https://www.linkedin.com/in/mohamed-afkir-1bbb9729a"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition-all duration-300"
-              >
-                <Linkedin className="w-4 h-4 mr-2 text-cyan-400" /> LinkedIn Profile
-              </a>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="py-12 bg-slate-950 border-t border-slate-900 text-slate-400 text-sm">
+      <footer className="py-10 bg-slate-950 border-t border-slate-900 text-slate-400 text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-slate-950 text-xs">
               MA
             </div>
-            <span className="font-semibold text-slate-200">Mohamed Afkir</span>
+            <div>
+              <p className="font-semibold text-slate-200">Mohamed Afkir</p>
+              <p className="text-xs font-mono text-slate-500">© {new Date().getFullYear()} · Built with React, TypeScript & Tailwind</p>
+            </div>
           </div>
 
-          <p className="text-center text-slate-400 font-mono text-xs">
-            © {new Date().getFullYear()} Mohamed Afkir
-          </p>
-
-          <div className="flex space-x-5">
-            <a href="https://github.com/afkirmohamed11" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors">
+          <div className="flex items-center gap-5">
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cyan-400 transition-colors">
               <Github className="w-5 h-5" />
             </a>
-            <a href="https://www.linkedin.com/in/mohamed-afkir-1bbb9729a" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cyan-400 transition-colors">
               <Linkedin className="w-5 h-5" />
             </a>
-            <a href="mailto:mohamedafkir078@gmail.com" className="hover:text-cyan-400 transition-colors">
+            <a href={`mailto:${EMAIL}`} aria-label="Email" className="hover:text-cyan-400 transition-colors">
               <Mail className="w-5 h-5" />
+            </a>
+            <a
+              href="#about"
+              aria-label="Back to top"
+              className="ml-2 p-2 rounded-lg border border-slate-800 bg-slate-900 hover:border-cyan-500/50 hover:text-cyan-400 transition-colors"
+            >
+              <ArrowUp className="w-4 h-4" />
             </a>
           </div>
         </div>
